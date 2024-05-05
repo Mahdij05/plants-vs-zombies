@@ -2,7 +2,10 @@
 using namespace std;
 using namespace sf;
 
+class Field;
+
 Game::Game(int width, int height)
+    : field()
 {
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
@@ -45,6 +48,7 @@ void Game::render()
     switch (state)
     {
     case (IN_GAME):
+        field.draw_background(window);
         break;
     case (PAUSE_MENU):
         break;

@@ -1,4 +1,5 @@
 #include "include.hpp"
+#include "Field.hpp"
 
 #ifndef GAME_HPP
 #define GAME_HPP
@@ -22,7 +23,8 @@ public:
     RenderWindow window;
 
 private:
-    State state;
+    State state = IN_GAME;
+    Field field;
     void update();
     void render();
     void handle_events();
