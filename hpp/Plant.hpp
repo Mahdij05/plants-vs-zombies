@@ -5,27 +5,25 @@
 
 class Plant
 {
+public:
+    Plant(int _hp, int _cost, int _cooldown);
+
 protected:
     Vector2f position;
-    int hp;
-    int cost;
-    int cooldown_time;
     Texture texture;
     Sprite sprite;
-public:
-    Plant(int _hp , int _cost , int _cooldown);
-
+    int hp;
+    int price;
+    int cooldown_time;
 };
 
-
-class SunFlower : public Plant 
+class SunFlower : public Plant
 {
-    private:
-    int produce_rate;
-
-
-    public:
+public:
     SunFlower(int _p_rate);
+
+private:
+    int produce_rate;
 };
 
 #endif

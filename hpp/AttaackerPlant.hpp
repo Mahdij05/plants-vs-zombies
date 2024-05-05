@@ -1,18 +1,18 @@
 #include "include.hpp"
 #include "Plant.hpp"
 
-#ifndef AttackerPlant_HPP
-#define AttackerPlant_HPP
+#ifndef ATTACKERPLANT_HPP
+#define ATTACKERPLANT_HPP
 
 class AttackerPlant : public Plant
 {
-    private:
+public:
+    AttackerPlant(int _damage, int _hit_rate, int _speed);
+
+private:
     int damage;
     int hit_rate;
     int speed;
-    public:
-    AttackerPlant(int _damage , int _hit_rate ,int _speed);
-
 };
 
 #endif
