@@ -3,6 +3,6 @@
 
 int main()
 {
-    Game game(800,600);
-    game.run();
+    Game pvz(WIDTH, HEIGHT);
+    pvz.run();
 }

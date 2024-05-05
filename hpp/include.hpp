@@ -16,6 +16,7 @@ const string PICS_PATH = "./files/pic";
 const string AUDIO_PATH = "./files/audio";
 const string FONTS_PATH = "./files/font";
 const string GAME_NAME = "Plants vs. Zombies";
+const int MAX_FPS = 144;
 const int WIDTH = 1200;
 const int HEIGHT = 900;
 

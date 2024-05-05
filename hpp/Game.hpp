@@ -1,10 +1,8 @@
-#ifndef OBJECT
-#define OBJECT
 #include "include.hpp"
-#endif
 
 #ifndef GAME_HPP
 #define GAME_HPP
+
 enum State
 {
     IN_GAME,
@@ -28,8 +26,8 @@ private:
     void update();
     void render();
     void handle_events();
-    void hande_mouse_press(Event the_event);
-    void hande_mouse_release(Event the_event);
+    void handle_mouse_press(Event the_event);
+    void handle_mouse_release(Event the_event);
 };
 
 #endif
