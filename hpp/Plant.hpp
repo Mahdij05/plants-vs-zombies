@@ -17,16 +17,7 @@ public:
 
 };
 
-class AttackerPlant : public Plant
-{
-    private:
-    int damage;
-    int hit_rate;
-    int speed;
-    public:
-    AttackerPlant(int _damage , int _hit_rate ,int _speed);
 
-};
 class SunFlower : public Plant 
 {
     private:
