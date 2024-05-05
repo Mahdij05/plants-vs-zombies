@@ -6,7 +6,8 @@
 class Plant
 {
 public:
-    Plant(int _hp, int _cost, int _cooldown);
+    Plant(int _hp, int _price, int _cooldown);
+    void render(RenderWindow &window);
 
 protected:
     Vector2f position;
@@ -15,6 +16,7 @@ protected:
     int hp;
     int price;
     int cooldown_time;
+    float scale;
 };
 
 class SunFlower : public Plant

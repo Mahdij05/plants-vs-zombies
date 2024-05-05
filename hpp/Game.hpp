@@ -1,5 +1,6 @@
 #include "include.hpp"
 #include "Field.hpp"
+#include "Plant.hpp"
 
 #ifndef GAME_HPP
 #define GAME_HPP
@@ -25,6 +26,7 @@ public:
 private:
     State state = IN_GAME;
     Field field;
+    SunFlower sunflower;
     void update();
     void render();
     void handle_events();

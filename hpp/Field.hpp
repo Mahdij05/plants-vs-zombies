@@ -17,6 +17,7 @@ public:
     void draw_background(RenderWindow &window);
 
 private:
+    float scale;
     vector<Tile> tiles;
     Texture bg_texture;
     Sprite bg_sprite;
