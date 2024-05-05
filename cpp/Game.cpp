@@ -2,14 +2,13 @@
 using namespace std;
 using namespace sf;
 
-Game:: Game(int _width, int _height) : window(VideoMode(width, height) , "My window")
+Game::Game(int width, int height)
 {
-    width=_width;
-    height=_height;
+    window.create(VideoMode(width, height), GAME_NAME);
 }
-void Game:: handle_events()
+void Game::handle_events()
 {
-    while(window.isOpen())
+    while (window.isOpen())
     {
         Event event;
         while (window.pollEvent(event))
@@ -31,7 +30,7 @@ void Game:: handle_events()
     }
 }
 
-void Game:: run()
+void Game::run()
 {
     handle_events();
 }

@@ -3,7 +3,6 @@
 #include "include.hpp"
 #endif
 
-
 #ifndef GAME_HPP
 #define GAME_HPP
 enum State
@@ -25,8 +24,6 @@ public:
     RenderWindow window;
 
 private:
-    int width;
-    int height;
     State state;
     void update();
     void render();
