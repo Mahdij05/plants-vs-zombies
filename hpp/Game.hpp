@@ -32,6 +32,7 @@ private:
     void handle_events();
     void handle_mouse_press(Event the_event);
     void handle_mouse_release(Event the_event);
+    void position_test();
 };
 
 #endif

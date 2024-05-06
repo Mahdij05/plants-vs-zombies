@@ -25,6 +25,6 @@ void Field::tiles_init()
     for (int i = 0; i < tiles.size(); i++)
     {
         tiles[i].position.x = first_tile_pos.x + (dx * i);
-        tiles[i].position.x = first_tile_pos.y - (dy * i);
+        tiles[i].position.y = first_tile_pos.y - (dy * i);
     }
 }

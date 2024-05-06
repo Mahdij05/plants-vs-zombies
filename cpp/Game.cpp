@@ -96,3 +96,7 @@ void Game::handle_mouse_release(Event the_event)
 {
     // to fill
 }
+
+void Game::position_test()
+{
+}
