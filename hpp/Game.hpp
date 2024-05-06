@@ -5,6 +5,11 @@
 #ifndef GAME_HPP
 #define GAME_HPP
 
+const int START_LEFT_X = 204;
+const int START_TOP_Y = 545;
+const int START_WIDTH = 600;
+const int START_HEIGHT = 67;
+
 enum State
 {
     IN_GAME,
