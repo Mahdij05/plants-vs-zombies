@@ -27,6 +27,8 @@ private:
     State state = IN_GAME;
     Field field;
     SunFlower sunflower;
+    Texture main_menu_texture;
+    Sprite main_menu_sprite;
     void update();
     void render();
     void handle_events();
