@@ -4,15 +4,14 @@ class Field;
 class SunFlower;
 
 Game::Game(int width, int height)
-    : field(), sunflower(0)
+    : field(), sunflower(0), start_button(256, 558, 600, 67), state(MAIN_MENU)
 {
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
     main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
     main_menu_texture.setSmooth(true);
     main_menu_sprite.setTexture(main_menu_texture);
-    main_menu_sprite.setScale(1.26, 1.37);
-    state = MAIN_MENU;
+    // main_menu_sprite.setScale(1.26, 1.37);
 }
 
 void Game::run()
@@ -94,7 +93,9 @@ void Game::handle_events()
 
 void Game::handle_mouse_press(Event the_event)
 {
-    // Vector2i mouse_position(the_event.mouseButton.x, the_event.mouseButton.y);
+    Vector2i mouse_position(the_event.mouseButton.x, the_event.mouseButton.y);
+    if (start_button.contains(mouse_position))
+        state = IN_GAME;
 }
 
 void Game::handle_mouse_release(Event the_event)
