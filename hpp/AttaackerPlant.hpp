@@ -9,10 +9,9 @@ class AttackerPlant : public Plant
 public:
     AttackerPlant(int _damage, int _hit_rate, int _speed);
 
-private:
+protected:
     int damage;
     int hit_rate;
     int speed;
 };
-
 #endif
