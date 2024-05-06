@@ -4,7 +4,7 @@ class Field;
 class SunFlower;
 
 Game::Game(int width, int height)
-    : field(), sunflower(0)
+    : field(), sunflower(0, 0, 0, 0)
 {
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
@@ -48,7 +48,7 @@ void Game::render()
     {
     case (IN_GAME):
         field.draw_background(window);
-        sunflower.render(window);
+        // sunflower.render(window);
         break;
     case (PAUSE_MENU):
         break;
