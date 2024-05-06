@@ -14,7 +14,7 @@ protected:
     Texture texture;
     Sprite sprite;
     int hp;
-    int price;
+    int cost;
     int cooldown_time;
     float scale;
 };
