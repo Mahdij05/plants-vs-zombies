@@ -19,7 +19,7 @@ const string GAME_NAME = "Plants vs. Zombies";
 const float SUNFLOWER_SCALE = 0.07;
 const float BACKGROUND_SCALE = 1.4;
 const int MAX_FPS = 144;
-const int WIDTH = 1434;
-const int HEIGHT = 877;
+const int WIDTH = 1024;
+const int HEIGHT = 626;
 
 #endif

@@ -23,7 +23,7 @@ protected:
 class SunFlower : public Plant
 {
 public:
-    SunFlower(int _p_rate,int hp, int cost, int cooldown);
+    SunFlower(int _p_rate, int hp, int cost, int cooldown);
     int get_pr();
 
 private:

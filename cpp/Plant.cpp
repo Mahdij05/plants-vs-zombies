@@ -27,7 +27,7 @@ SunFlower::SunFlower(int _p_rate, int hp, int cost, int cooldown) : Plant(hp, co
     sprite.scale(SUNFLOWER_SCALE, SUNFLOWER_SCALE);
 }
 
-int SunFlower:: get_pr()
+int SunFlower::get_pr()
 {
     return produce_rate;
 }
