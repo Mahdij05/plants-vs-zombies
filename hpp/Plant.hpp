@@ -20,14 +20,4 @@ protected:
     float scale;
 };
 
-class SunFlower : public Plant
-{
-public:
-    SunFlower(int _p_rate, int hp, int cost, int cooldown);
-    int get_pr();
-
-private:
-    int produce_rate;
-};
-
 #endif

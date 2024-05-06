@@ -31,7 +31,7 @@ public:
 private:
     State state = IN_GAME;
     Field field;
-    SunFlower sunflower;
+    Sunflower sunflower;
     Texture main_menu_texture;
     Sprite main_menu_sprite;
     IntRect start_button;

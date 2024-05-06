@@ -9,9 +9,7 @@ Game::Game(int width, int height)
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
     main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
-    main_menu_texture.setSmooth(true);
     main_menu_sprite.setTexture(main_menu_texture);
-    // main_menu_sprite.setScale(1.26, 1.37);
 }
 
 void Game::run()
