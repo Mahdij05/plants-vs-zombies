@@ -1,6 +1,7 @@
 #include "include.hpp"
 #include "Field.hpp"
 #include "Plant.hpp"
+#include "Sunflower.hpp"
 
 #ifndef GAME_HPP
 #define GAME_HPP

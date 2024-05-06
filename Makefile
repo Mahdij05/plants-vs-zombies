@@ -18,7 +18,7 @@ build/Field.o: cpp/Field.cpp hpp/Field.hpp $(INCLUDE_HPP)
 	$(CXX) -c $< -o $@
 build/Plant.o: cpp/Plant.cpp hpp/Plant.hpp $(INCLUDE_HPP)
 	$(CXX) -c $< -o $@
-build/Sunflower.o cpp/Sunflower.cpp hpp/Sunflower.hpp $(INCLUDE_HPP)
+build/Sunflower.o: cpp/Sunflower.cpp hpp/Sunflower.hpp $(INCLUDE_HPP)
 	$(CXX) -c $< -o $@
 
 .PHONY: all clean
