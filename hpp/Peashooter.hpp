@@ -1,14 +1,14 @@
 #include "include.hpp"
 #include "Plant.hpp"
-#include "AttaackerPlant.hpp"
+#include "AttackerPlant.hpp"
 
 #ifndef PEASHOOTER_HPP
 #define PEASHOOTER_HPP
 
-class PeaShooter : public AttackerPlant
+class Peashooter : public AttackerPlant
 {
 public:
-    PeaShooter();
+    Peashooter();
 
 private:
     bool have_snow_shot;
