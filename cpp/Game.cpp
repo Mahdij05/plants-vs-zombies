@@ -4,7 +4,7 @@ class Field;
 class SunFlower;
 
 Game::Game(int width, int height)
-    : field(), sunflower(0, 0, 0, 0), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 4, "zombie.jpg")
+    : field(), sunflower(0, 0, 0, 0), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 4, "giant.png")
 {
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
@@ -49,6 +49,7 @@ void Game::render()
     {
     case (IN_GAME):
         field.draw_background(window);
+        seed_slots.draw(window);
         zombie.draw(window);
         zombie.move();
         // sunflower.render(window);
@@ -94,8 +95,17 @@ void Game::handle_events()
 void Game::handle_mouse_press(Event the_event)
 {
     Vector2i mouse_position(the_event.mouseButton.x, the_event.mouseButton.y);
-    if (start_button.contains(mouse_position))
-        state = IN_GAME;
+    switch (state)
+    {
+    case MAIN_MENU:
+        if (start_button.contains(mouse_position))
+            state = IN_GAME;
+        break;
+
+    case IN_GAME:
+        // if () to add handle mouse press of SeedSlots
+        break;
+    }
 }
 
 void Game::handle_mouse_release(Event the_event)

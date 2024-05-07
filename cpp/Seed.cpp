@@ -1,10 +1,26 @@
 #include "../hpp/Seed.hpp"
 
-Seed::Seed(string image_name, Vector2f position)
+Seed::Seed(string _name, Vector2f position)
 {
-    texture.loadFromFile(PICS_PATH + image_name);
+    name = _name;
+    texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed.png");
     sprite.setTexture(texture);
     sprite.setPosition(position);
+}
+
+Sprite Seed::get_sprite()
+{
+    return sprite;
+}
+
+string Seed::get_name()
+{
+    return name;
+}
+
+bool Seed::is_selected()
+{
+    return selected;
 }
 
 void Seed::draw(RenderWindow &window)
@@ -14,5 +30,37 @@ void Seed::draw(RenderWindow &window)
 
 void Seed::select()
 {
-    is_selected = true;
+    texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed_selected.png");
+    selected = true;
+}
+
+SeedSlots::SeedSlots()
+    : seeds{Seed("sunflower", SUNFLOWER_SEED_POS),
+            Seed("peashooter", PEASHOOTER_SEED_POS),
+            Seed("snowpea", SNOWPEA_SEED_POS),
+            Seed("wallnut", WALLNUT_SEED_POS),
+            Seed("melonpult", MELONPULT_SEED_POS)}
+{
+    background_texture.loadFromFile(PICS_PATH + "seed/seed_slots.png");
+    background_sprite.setTexture(background_texture);
+    background_sprite.setPosition(SEED_SLOTS_POS);
+}
+
+void SeedSlots::draw(RenderWindow &window)
+{
+    window.draw(background_sprite);
+    for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
+        seeds[i].draw(window);
+}
+
+string SeedSlots::get_selected_seed_name(Vector2i mouse_position)
+{
+    Vector2f mouse_position_f(static_cast<float>(mouse_position.x), static_cast<float>(mouse_position.y));
+    for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
+        if (seeds[i].get_sprite().getGlobalBounds().contains(mouse_position_f))
+        {
+            seeds[i].select();
+            return seeds[i].get_name();
+        }
+    return "";
 }

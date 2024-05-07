@@ -39,6 +39,7 @@ private:
     Texture main_menu_texture;
     Sprite main_menu_sprite;
     IntRect start_button;
+    SeedSlots seed_slots;
     void update();
     void render();
     void handle_events();
