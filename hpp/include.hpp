@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <cassert>
 #include <SFML/Window.hpp>
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
@@ -18,6 +19,13 @@ const string FONTS_PATH = "./files/font/";
 const string GAME_NAME = "Plants vs. Zombies";
 const float SUNFLOWER_SCALE = 0.07;
 const float BACKGROUND_SCALE = 1.4;
+const float TOP_LEFT_X = 257;
+const float TOP_LEFT_Y = 66;
+const float BOTTOM_RIGHT_X = 991;
+const float BOTTOM_RIGHT_Y = 561;
+const int TILE_PER_COL = 5;
+const int TILE_PER_ROW = 9;
+const float TILE_HEIGHT = (BOTTOM_RIGHT_Y - TOP_LEFT_Y) / (float)TILE_PER_COL;
 const int MAX_FPS = 144;
 const int WIDTH = 1024;
 const int HEIGHT = 626;

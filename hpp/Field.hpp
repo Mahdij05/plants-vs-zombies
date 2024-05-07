@@ -3,13 +3,6 @@
 #ifndef FIELD_HPP
 #define FIELD_HPP
 
-const float TOP_LEFT_X = 257;
-const float TOP_LEFT_Y = 66;
-const float BOTTOM_RIGHT_X = 991;
-const float BOTTOM_RIGHT_Y = 561;
-const int TILE_PER_COL = 5;
-const int TILE_PER_ROW = 9;
-
 typedef struct Tile
 {
     Vector2f position;

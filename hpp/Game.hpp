@@ -3,6 +3,7 @@
 #include "Plant.hpp"
 #include "Sunflower.hpp"
 #include "Seed.hpp"
+#include "Zombie.hpp"
 
 #ifndef GAME_HPP
 #define GAME_HPP
@@ -34,6 +35,7 @@ private:
     State state = IN_GAME;
     Field field;
     Sunflower sunflower;
+    Zombie zombie;
     Texture main_menu_texture;
     Sprite main_menu_sprite;
     IntRect start_button;

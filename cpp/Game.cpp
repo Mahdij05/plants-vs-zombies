@@ -4,8 +4,7 @@ class Field;
 class SunFlower;
 
 Game::Game(int width, int height)
-    : field(), sunflower(0, 0, 0, 0), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT),
-      state(MAIN_MENU)
+    : field(), sunflower(0, 0, 0, 0), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 4, "zombie.jpg")
 {
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
@@ -50,6 +49,8 @@ void Game::render()
     {
     case (IN_GAME):
         field.draw_background(window);
+        zombie.draw(window);
+        zombie.move();
         // sunflower.render(window);
         break;
     case (PAUSE_MENU):
