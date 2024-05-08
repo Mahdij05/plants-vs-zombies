@@ -6,7 +6,7 @@
 class Sunflower : public Plant
 {
 public:
-    Sunflower(int _p_rate, int hp, int cost, int cooldown);
+    Sunflower(int _p_rate, int hp, int cooldown);
     int get_pr();
 
 private:

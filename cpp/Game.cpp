@@ -4,7 +4,7 @@ class Field;
 class Sunflower;
 
 Game::Game(int width, int height)
-    : field(), sunflower(0, 0, 0, 0), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 4, "giant.png")
+    : field(), sunflower(0, 0, 0), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 4, "giant.png")
 {
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
