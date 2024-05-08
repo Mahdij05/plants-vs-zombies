@@ -1,7 +1,7 @@
 #include "../hpp/Game.hpp"
 
 class Field;
-class SunFlower;
+class Sunflower;
 
 Game::Game(int width, int height)
     : field(), sunflower(0, 0, 0, 0), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 4, "giant.png")
@@ -103,10 +103,13 @@ void Game::handle_mouse_press(Event the_event)
         break;
 
     case IN_GAME:
-        if (seed_slots.contains(mouse_position))
+        if (seed_slots.is_any_seed_selected())
         {
-            seed_slots.select_seed(mouse_position);
+            if (field.contains(mouse_position))
+                field.plant(seed_slots.get_selected_seed_name(), mouse_position);
         }
+        else if (seed_slots.contains(mouse_position))
+            seed_slots.select_seed(mouse_position);
         break;
     }
 }

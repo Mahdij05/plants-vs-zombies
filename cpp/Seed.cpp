@@ -45,7 +45,8 @@ SeedSlots::SeedSlots()
             Seed("peashooter", PEASHOOTER_SEED_POS),
             Seed("snowpea", SNOWPEA_SEED_POS),
             Seed("wallnut", WALLNUT_SEED_POS),
-            Seed("melonpult", MELONPULT_SEED_POS)}
+            Seed("melonpult", MELONPULT_SEED_POS)},
+      seed_selected(false)
 {
     background_texture.loadFromFile(PICS_PATH + "seed/seed_slots.png");
     background_sprite.setTexture(background_texture);
@@ -65,6 +66,7 @@ void SeedSlots::select_seed(Vector2i mouse_position)
         if (seeds[i].contains(mouse_position))
         {
             seeds[i].select();
+            seed_selected = true;
             selected_seed_name = seeds[i].get_name();
         }
 }
@@ -78,4 +80,9 @@ bool SeedSlots::contains(Vector2i mouse_position)
 string SeedSlots::get_selected_seed_name()
 {
     return selected_seed_name;
+}
+
+bool SeedSlots::is_any_seed_selected()
+{
+    return seed_selected;
 }

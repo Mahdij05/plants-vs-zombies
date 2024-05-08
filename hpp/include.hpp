@@ -31,6 +31,7 @@ const float BOTTOM_RIGHT_X = 991;
 const float BOTTOM_RIGHT_Y = 561;
 const int TILE_PER_COL = 5;
 const int TILE_PER_ROW = 9;
+const float TILE_WIDTH = (BOTTOM_RIGHT_X - TOP_LEFT_X) / (float)TILE_PER_ROW;
 const float TILE_HEIGHT = (BOTTOM_RIGHT_Y - TOP_LEFT_Y) / (float)TILE_PER_COL;
 const int MAX_FPS = 144;
 const int WIDTH = 1024;

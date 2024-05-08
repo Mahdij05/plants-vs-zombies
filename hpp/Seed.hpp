@@ -29,9 +29,11 @@ public:
     void draw(RenderWindow &window);
     bool contains(Vector2i mouse_position);
     void select_seed(Vector2i mouse_position);
+    bool is_any_seed_selected();
     string get_selected_seed_name();
 
 private:
+    bool seed_selected;
     string selected_seed_name;
     Seed seeds[NUM_OF_PLANTS_TYPE];
     Texture background_texture;
