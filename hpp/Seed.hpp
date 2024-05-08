@@ -11,6 +11,7 @@ public:
     Sprite get_sprite();
     string get_name();
     bool is_selected();
+    bool contains(Vector2i mouse_position);
     void select();
 
 private:
@@ -26,9 +27,12 @@ class SeedSlots
 public:
     SeedSlots();
     void draw(RenderWindow &window);
-    string get_selected_seed_name(Vector2i mouse_position);
+    bool contains(Vector2i mouse_position);
+    void select_seed(Vector2i mouse_position);
+    string get_selected_seed_name();
 
 private:
+    string selected_seed_name;
     Seed seeds[NUM_OF_PLANTS_TYPE];
     Texture background_texture;
     Sprite background_sprite;

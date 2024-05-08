@@ -103,7 +103,10 @@ void Game::handle_mouse_press(Event the_event)
         break;
 
     case IN_GAME:
-        // if () to add handle mouse press of SeedSlots
+        if (seed_slots.contains(mouse_position))
+        {
+            seed_slots.select_seed(mouse_position);
+        }
         break;
     }
 }
