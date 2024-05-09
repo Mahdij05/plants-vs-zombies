@@ -1,4 +1,5 @@
 #include "include.hpp"
+#include "Settings.hpp"
 #include "Field.hpp"
 #include "Plant.hpp"
 #include "Sunflower.hpp"
@@ -33,6 +34,7 @@ public:
 
 private:
     State state = IN_GAME;
+    Settings settings;
     Field field;
     Sunflower sunflower;
     Zombie zombie;
@@ -40,6 +42,7 @@ private:
     Sprite main_menu_sprite;
     IntRect start_button;
     SeedSlots seed_slots;
+    void read_settings();
     void update();
     void render();
     void handle_events();

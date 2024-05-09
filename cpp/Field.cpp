@@ -49,31 +49,31 @@ void Field::plant(string seed_name, Vector2i mouse_position)
             {
                 if (seed_name == "sunflower")
                 {
-                    Sunflower *new_sunflower = new Sunflower(0, 0, 0, 0);
-                    sunflowers.push_back(new_sunflower);
-                    tile.is_occupied = true;
-                    tile.plant = new_sunflower;
+                    // Sunflower *new_sunflower = new Sunflower(0, 0, 0, 0);
+                    // sunflowers.push_back(new_sunflower);
+                    // tile.is_occupied = true;
+                    // tile.plant = new_sunflower;
                 }
                 else if (seed_name == "peashooter")
                 {
-                    Peashooter *new_peashooter = new Peashooter();
-                    attacker_plants.push_back(new_peashooter);
-                    tile.is_occupied = true;
-                    tile.plant = new_peashooter;
+                    // Peashooter *new_peashooter = new Peashooter();
+                    // attacker_plants.push_back(new_peashooter);
+                    // tile.is_occupied = true;
+                    // tile.plant = new_peashooter;
                 }
                 else if (seed_name == "snowpea")
                 {
-                    Peashooter *new_snowpea = new Peashooter();
-                    attacker_plants.push_back(new_snowpea);
-                    tile.is_occupied = true;
-                    tile.plant = new_snowpea;
+                    // Peashooter *new_snowpea = new Peashooter();
+                    // attacker_plants.push_back(new_snowpea);
+                    // tile.is_occupied = true;
+                    // tile.plant = new_snowpea;
                 }
                 else if (seed_name == "wallnut")
                 {
-                    Plant *new_wallnut = new Plant(0, 0, 0);
-                    wallnuts.push_back(new_wallnut);
-                    tile.is_occupied = true;
-                    tile.plant = new_wallnut;
+                    // Plant *new_wallnut = new Plant(0, 0, 0);
+                    // wallnuts.push_back(new_wallnut);
+                    // tile.is_occupied = true;
+                    // tile.plant = new_wallnut;
                 }
                 else if (seed_name == "melonpult")
                 {
