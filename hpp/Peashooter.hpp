@@ -9,9 +9,9 @@ class Peashooter : public AttackerPlant
 {
 public:
     Peashooter();
-
+    void shoot();
+    
 private:
-    bool have_snow_shot;
 };
 
 #endif
