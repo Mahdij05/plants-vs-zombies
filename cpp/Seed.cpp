@@ -28,6 +28,12 @@ void Seed::draw(RenderWindow &window)
     window.draw(sprite);
 }
 
+bool Seed::contains(Vector2i mouse_position)
+{
+    Vector2f mouse_position_f(static_cast<float>(mouse_position.x), static_cast<float>(mouse_position.y));
+    return sprite.getGlobalBounds().contains(mouse_position_f);
+}
+
 void Seed::select()
 {
     texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed_selected.png");
@@ -39,7 +45,8 @@ SeedSlots::SeedSlots()
             Seed("peashooter", PEASHOOTER_SEED_POS),
             Seed("snowpea", SNOWPEA_SEED_POS),
             Seed("wallnut", WALLNUT_SEED_POS),
-            Seed("melonpult", MELONPULT_SEED_POS)}
+            Seed("melonpult", MELONPULT_SEED_POS)},
+      seed_selected(false)
 {
     background_texture.loadFromFile(PICS_PATH + "seed/seed_slots.png");
     background_sprite.setTexture(background_texture);
@@ -53,14 +60,29 @@ void SeedSlots::draw(RenderWindow &window)
         seeds[i].draw(window);
 }
 
-string SeedSlots::get_selected_seed_name(Vector2i mouse_position)
+void SeedSlots::select_seed(Vector2i mouse_position)
 {
-    Vector2f mouse_position_f(static_cast<float>(mouse_position.x), static_cast<float>(mouse_position.y));
     for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
-        if (seeds[i].get_sprite().getGlobalBounds().contains(mouse_position_f))
+        if (seeds[i].contains(mouse_position))
         {
             seeds[i].select();
-            return seeds[i].get_name();
+            seed_selected = true;
+            selected_seed_name = seeds[i].get_name();
         }
-    return "";
+}
+
+bool SeedSlots::contains(Vector2i mouse_position)
+{
+    Vector2f mouse_position_f(static_cast<float>(mouse_position.x), static_cast<float>(mouse_position.y));
+    return background_sprite.getGlobalBounds().contains(mouse_position_f);
+}
+
+string SeedSlots::get_selected_seed_name()
+{
+    return selected_seed_name;
+}
+
+bool SeedSlots::is_any_seed_selected()
+{
+    return seed_selected;
 }
