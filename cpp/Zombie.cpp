@@ -3,7 +3,7 @@
 Zombie ::Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, string image_name)
 {
     assert(row >= 0 && row <= 4);
-    sprite.setPosition(WIDTH,TOP_LEFT_Y + row * TILE_HEIGHT);
+    sprite.setPosition(WIDTH, TOP_LEFT_Y + row * TILE_HEIGHT - ZOMBIE_SHIFT);
     damage = _damage;
     health = _health;
     hit_rate = _hit_rate;
@@ -17,5 +17,5 @@ void Zombie::draw(RenderWindow &window)
 }
 void Zombie::move()
 {
-    sprite.move(-speed,0);
+    sprite.move(-speed, 0);
 }

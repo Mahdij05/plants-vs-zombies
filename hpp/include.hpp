@@ -2,6 +2,9 @@
 #include <vector>
 #include <string>
 #include <cassert>
+#include <random>
+#include <chrono>
+#include <cmath>
 #include <SFML/Window.hpp>
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
@@ -36,5 +39,6 @@ const int MAX_FPS = 144;
 const int WIDTH = 1024;
 const int HEIGHT = 626;
 const int NUM_OF_PLANTS_TYPE = 5;
+const int ZOMBIE_SHIFT = 40;
 
 #endif

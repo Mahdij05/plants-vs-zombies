@@ -5,13 +5,12 @@
 
 class Zombie
 {
-    public:
-    Zombie(int row,int _damage ,int _health ,int _hit_rate ,int _speed, string image_path);
+public:
+    Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, string image_path);
     void draw(RenderWindow &window);
     void move();
 
-
-    private:
+private:
     Vector2i position;
     int damage;
     int health;
