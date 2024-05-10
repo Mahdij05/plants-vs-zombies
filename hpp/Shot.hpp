@@ -8,7 +8,7 @@ class Shot
 {
 public:
     Shot(int _damage, int _speed);
-    virtual void move() = 0;
+    virtual void move();
     virtual void hit(Zombie *the_zombie);
 
 protected:
@@ -18,24 +18,23 @@ protected:
     int speed;
 };
 
-class Pea : Shot
+class Pea : public Shot
 {
 public:
     Pea(int damage, int speed);
-    void move();
 };
 
-class SnowpeaShot : Shot
+class SnowpeaShot : public Shot
 {
 public:
-    void move();
+    SnowpeaShot(int damage, int speed);
     void hit();
 
 private:
     int freeze_duration;
 };
 
-class Melon : Shot
+class Melon : public Shot
 {
 public:
     void move();
