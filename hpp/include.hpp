@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include <cassert>
+#include <fstream>
 #include <random>
 #include <chrono>
 #include <cmath>
@@ -42,5 +43,13 @@ const int WIDTH = 1024;
 const int HEIGHT = 626;
 const int NUM_OF_PLANTS_TYPE = 5;
 const int ZOMBIE_SHIFT = 40;
+const int NUM_OF_ZOMBIES_TYPE = 2;
+const int SUNFLOWER = 0;
+const int PEASHOOTER = 1;
+const int SNOWPEA = 2;
+const int WALLNUT = 3;
+const int MELONPULT = 4;
+const int NORMAL = 0;
+const int GIANT = 1;
 
 #endif

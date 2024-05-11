@@ -38,6 +38,7 @@ private:
     vector<AttackerPlant *> attacker_plants;
     vector<Plant *> wallnuts;
     vector<Sunflower *> sunflowers;
+    vector<Shot *> shots;
     Texture bg_texture;
     Sprite bg_sprite;
     vector<Zombie *> zombies;

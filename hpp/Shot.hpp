@@ -1,0 +1,43 @@
+#include "include.hpp"
+#include "Zombie.hpp"
+
+#ifndef SHOT_HPP
+#define SHOT_HPP
+
+class Shot
+{
+public:
+    Shot(int _damage, int _speed);
+    virtual void move();
+    virtual void hit(Zombie *the_zombie);
+
+protected:
+    Sprite sprite;
+    Texture texture;
+    int damage;
+    int speed;
+};
+
+class Pea : public Shot
+{
+public:
+    Pea(int damage, int speed, Vector2f starting_position);
+};
+
+class SnowpeaShot : public Shot
+{
+public:
+    SnowpeaShot(int damage, int speed);
+    void hit();
+
+private:
+    int freeze_duration;
+};
+
+class Melon : public Shot
+{
+public:
+    void move();
+};
+
+#endif

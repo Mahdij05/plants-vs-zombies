@@ -16,9 +16,10 @@ Field::Field()
 void Field::draw_background(RenderWindow &window)
 {
     window.draw(bg_sprite);
-    // for (vector<Tile> &row : tiles) add a loop to draw all plants
-    // for (Tile &tile : row)
-    // tile.plant->draw(window);
+    for (vector<Tile> &row : tiles)
+        for (Tile &tile : row)
+            if (tile.is_occupied == true)
+                tile.plant->draw(window);
     for (int i = 0; i < zombies.size(); i++)
     {
         zombies[i]->draw(window);
@@ -61,21 +62,22 @@ void Field::plant(string seed_name, Vector2i mouse_position)
     for (vector<Tile> &row : tiles)
         for (Tile &tile : row)
         {
-            if (tile.rect.contains(mouse_position))
+            if (tile.rect.contains(mouse_position) && tile.is_occupied == false)
             {
                 if (seed_name == "sunflower")
                 {
-                    // Sunflower *new_sunflower = new Sunflower(0, 0, 0);
+                    // Sunflower *new_sunflower = new Sunflower(0, 0, 0, 0);
                     // sunflowers.push_back(new_sunflower);
                     // tile.is_occupied = true;
                     // tile.plant = new_sunflower;
                 }
                 else if (seed_name == "peashooter")
                 {
-                    // Peashooter *new_peashooter = new Peashooter();
-                    // attacker_plants.push_back(new_peashooter);
-                    // tile.is_occupied = true;
-                    // tile.plant = new_peashooter;
+                    Peashooter *new_peashooter = new Peashooter(10, 4, 10);
+                    attacker_plants.push_back(new_peashooter);
+                    new_peashooter->set_position(tile.position);
+                    tile.is_occupied = true;
+                    tile.plant = new_peashooter;
                 }
                 else if (seed_name == "snowpea")
                 {
@@ -86,7 +88,7 @@ void Field::plant(string seed_name, Vector2i mouse_position)
                 }
                 else if (seed_name == "wallnut")
                 {
-                    // Plant *new_wallnut = new Plant(0,0);
+                    // Plant *new_wallnut = new Plant(0, 0, 0);
                     // wallnuts.push_back(new_wallnut);
                     // tile.is_occupied = true;
                     // tile.plant = new_wallnut;

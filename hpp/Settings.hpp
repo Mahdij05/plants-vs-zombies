@@ -23,19 +23,14 @@ typedef struct ZombieSettings
 
 typedef struct Settings
 {
-    PlantSettings sunflower_settings;
-    PlantSettings peashooter_settings;
-    PlantSettings snowpea_settings;
-    PlantSettings wallnut_settings;
-    PlantSettings melonpult_settings;
-    ZombieSettings zombie_settings;
-    ZombieSettings giant_zombie_settings;
+    PlantSettings plant_settings[NUM_OF_PLANTS_TYPE];
+    ZombieSettings zombie_settings[NUM_OF_ZOMBIES_TYPE];
+    int attack_time;
+    int attack_wave_interval;
+    int zombies_starting_count;
+    int zombies_increase_rate;
     int sun_speed;
     int sun_interval;
-    int attack_total_time;
-    int attack_period_time;
-    int num_of_zombies_per_period;
-    int zombies_increase_rate;
 } Settings;
 
 #endif

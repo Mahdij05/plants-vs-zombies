@@ -10,6 +10,7 @@ Game::Game(int width, int height)
     window.setFramerateLimit(MAX_FPS);
     main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
     main_menu_sprite.setTexture(main_menu_texture);
+    read_settings();
 }
 
 void Game::run()
@@ -104,7 +105,10 @@ void Game::handle_mouse_press(Event the_event)
         if (seed_slots.is_any_seed_selected())
         {
             if (field.contains(mouse_position))
+            {
+                // cout << seed_slots.get_selected_seed_name();
                 field.plant(seed_slots.get_selected_seed_name(), mouse_position);
+            }
         }
         else if (seed_slots.contains(mouse_position))
             seed_slots.select_seed(mouse_position);
@@ -115,4 +119,30 @@ void Game::handle_mouse_press(Event the_event)
 void Game::handle_mouse_release(Event the_event)
 {
     // to fill
+}
+
+void Game::read_settings()
+{
+    ifstream settings_file("./files/settings.txt");
+    assert(settings_file.is_open());
+    string temp;
+    string tempy;
+    getline(settings_file, temp);
+    getline(settings_file, temp);
+    for (int i = 0; i < NUM_OF_ZOMBIES_TYPE; i++)
+        settings_file >> temp >> settings.zombie_settings[i].damage >> settings.zombie_settings[i].hp >> settings.zombie_settings[i].hit_rate >> settings.zombie_settings[i].speed;
+    getline(settings_file, temp);
+    getline(settings_file, temp);
+    getline(settings_file, temp);
+    for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
+        settings_file >> tempy >> settings.plant_settings[i].damage >> settings.plant_settings[i].hp >> settings.plant_settings[i].cool_down >> settings.plant_settings[i].hit_rate >> settings.plant_settings[i].speed >> settings.plant_settings[i].price;
+    getline(settings_file, temp);
+    getline(settings_file, temp);
+    getline(settings_file, temp);
+    settings_file >> settings.attack_time >> settings.attack_wave_interval >> settings.zombies_starting_count >> settings.zombies_increase_rate;
+    getline(settings_file, temp);
+    getline(settings_file, temp);
+    getline(settings_file, temp);
+    settings_file >> settings.sun_speed >> settings.sun_interval;
+    settings_file.close();
 }
