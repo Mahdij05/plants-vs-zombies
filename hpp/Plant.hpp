@@ -7,7 +7,7 @@ class Plant
 {
 public:
     Plant(int _hp, int _cooldown);
-    void render(RenderWindow &window);
+    void draw(RenderWindow &window);
     void set_position(Vector2f pos);
 
 protected:

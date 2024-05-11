@@ -16,9 +16,11 @@ void Shot::move()
     sprite.move(speed, 0);
 }
 
-Pea::Pea(int damage, int speed) : Shot(damage, speed)
+Pea::Pea(int damage, int speed, Vector2f starting_position) : Shot(damage, speed)
 {
-    texture.loadFromFile(PICS_PATH + "");
+    texture.loadFromFile(PICS_PATH + "pea.png");
+    sprite.setTexture(texture);
+    sprite.setPosition(starting_position);
 }
 
 SnowpeaShot::SnowpeaShot(int damage, int speed) : Shot(damage, speed)

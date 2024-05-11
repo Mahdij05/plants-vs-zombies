@@ -1,6 +1,7 @@
 #include "include.hpp"
 #include "Plant.hpp"
 #include "AttackerPlant.hpp"
+#include "Shot.hpp"
 
 #ifndef PEASHOOTER_HPP
 #define PEASHOOTER_HPP
@@ -8,9 +9,9 @@
 class Peashooter : public AttackerPlant
 {
 public:
-    Peashooter();
-    void shoot();
-    
+    Peashooter(int damage, int hit_rate, int speed);
+    void shoot(vector<Shot *> shots);
+
 private:
 };
 

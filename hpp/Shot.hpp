@@ -21,7 +21,7 @@ protected:
 class Pea : public Shot
 {
 public:
-    Pea(int damage, int speed);
+    Pea(int damage, int speed, Vector2f starting_position);
 };
 
 class SnowpeaShot : public Shot

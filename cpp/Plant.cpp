@@ -6,7 +6,7 @@ Plant::Plant(int _hp, int _cooldown)
     cooldown_time = _cooldown;
 }
 
-void Plant::render(RenderWindow &window)
+void Plant::draw(RenderWindow &window)
 {
     window.draw(sprite);
 }

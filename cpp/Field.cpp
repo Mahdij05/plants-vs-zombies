@@ -11,9 +11,10 @@ Field::Field()
 void Field::draw_background(RenderWindow &window)
 {
     window.draw(bg_sprite);
-    // for (vector<Tile> &row : tiles) add a loop to draw all plants
-    // for (Tile &tile : row)
-    // tile.plant->draw(window);
+    for (vector<Tile> &row : tiles)
+        for (Tile &tile : row)
+            if (tile.is_occupied == true)
+                tile.plant->draw(window);
 }
 
 void Field::tiles_init()
@@ -45,7 +46,7 @@ void Field::plant(string seed_name, Vector2i mouse_position)
     for (vector<Tile> &row : tiles)
         for (Tile &tile : row)
         {
-            if (tile.rect.contains(mouse_position))
+            if (tile.rect.contains(mouse_position) && tile.is_occupied == false)
             {
                 if (seed_name == "sunflower")
                 {
@@ -56,10 +57,11 @@ void Field::plant(string seed_name, Vector2i mouse_position)
                 }
                 else if (seed_name == "peashooter")
                 {
-                    // Peashooter *new_peashooter = new Peashooter();
-                    // attacker_plants.push_back(new_peashooter);
-                    // tile.is_occupied = true;
-                    // tile.plant = new_peashooter;
+                    Peashooter *new_peashooter = new Peashooter(10, 4, 10);
+                    attacker_plants.push_back(new_peashooter);
+                    new_peashooter->set_position(tile.position);
+                    tile.is_occupied = true;
+                    tile.plant = new_peashooter;
                 }
                 else if (seed_name == "snowpea")
                 {
