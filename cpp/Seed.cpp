@@ -18,11 +18,6 @@ string Seed::get_name()
     return name;
 }
 
-bool Seed::is_selected()
-{
-    return selected;
-}
-
 void Seed::draw(RenderWindow &window)
 {
     window.draw(sprite);
@@ -37,7 +32,11 @@ bool Seed::contains(Vector2i mouse_position)
 void Seed::select()
 {
     texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed_selected.png");
-    selected = true;
+}
+
+void Seed::deselect()
+{
+    texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed.png");
 }
 
 SeedSlots::SeedSlots()
@@ -60,17 +59,6 @@ void SeedSlots::draw(RenderWindow &window)
         seeds[i].draw(window);
 }
 
-void SeedSlots::select_seed(Vector2i mouse_position)
-{
-    for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
-        if (seeds[i].contains(mouse_position))
-        {
-            seeds[i].select();
-            seed_selected = true;
-            selected_seed_name = seeds[i].get_name();
-        }
-}
-
 bool SeedSlots::contains(Vector2i mouse_position)
 {
     Vector2f mouse_position_f(static_cast<float>(mouse_position.x), static_cast<float>(mouse_position.y));
@@ -82,7 +70,37 @@ string SeedSlots::get_selected_seed_name()
     return selected_seed_name;
 }
 
-bool SeedSlots::is_any_seed_selected()
+void SeedSlots::handle_mouse_press(Vector2i mouse_position)
 {
-    return seed_selected;
+    for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
+        if (seeds[i].contains(mouse_position))
+        {
+            if (seed_selected == false)
+            {
+                seeds[i].select();
+                seed_selected = true;
+                selected_seed_name = seeds[i].get_name();
+            }
+            else if (seeds[i].get_name() == selected_seed_name)
+            {
+                seeds[i].deselect();
+                seed_selected = false;
+                selected_seed_name = "";
+            }
+            else
+            {
+                find_seed_by_name(selected_seed_name)->deselect();
+                seeds[i].select();
+                seed_selected = true;
+                selected_seed_name = seeds[i].get_name();
+            }
+        }
+}
+
+Seed *SeedSlots::find_seed_by_name(string seed_name)
+{
+    for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
+        if (seeds[i].get_name() == seed_name)
+            return &seeds[i];
+    return NULL;
 }

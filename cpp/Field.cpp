@@ -1,7 +1,7 @@
 #include "../hpp/Field.hpp"
 
 Field::Field()
-    : tiles(TILE_PER_COL), zombies_per_row(TILE_PER_COL, 0) , zombie_clock() , zombies(TILE_PER_COL)
+    : tiles(TILE_PER_COL), zombies_per_row(TILE_PER_COL, 0), zombie_clock(), zombies(TILE_PER_COL)
 {
     bg_texture.loadFromFile(PICS_PATH + "background.png");
     bg_sprite.setTexture(bg_texture);
@@ -22,9 +22,9 @@ void Field::draw_background(RenderWindow &window)
                 tile.plant->draw(window);
     for (int i = 0; i < zombies.size(); i++)
     {
-        for(int j=0 ; j < zombies[i].size() ; j++)
+        for (int j = 0; j < zombies[i].size(); j++)
         {
-        zombies[i][j]->draw(window);
+            zombies[i][j]->draw(window);
         }
     }
 }
@@ -56,8 +56,8 @@ vector<vector<Tile>> Field::get_tiles()
 
 bool Field::contains(Vector2i mouse_position)
 {
-    Vector2f mouse_position_f(static_cast<float>(mouse_position.x), static_cast<float>(mouse_position.y));
-    return bg_sprite.getGlobalBounds().contains(mouse_position_f);
+    IntRect field_rect(TOP_LEFT_X, TOP_LEFT_Y, BOTTOM_RIGHT_X - TOP_LEFT_X, BOTTOM_RIGHT_Y - TOP_LEFT_Y);
+    return field_rect.contains(mouse_position);
 }
 
 void Field::plant(string seed_name, Vector2i mouse_position)
@@ -107,9 +107,9 @@ void Field::plant(string seed_name, Vector2i mouse_position)
 vector<int> Field::generate_random_number(int num)
 {
     vector<int> rows = {0, 1, 2, 3, 4};
-    auto rd = random_device {} ;
-    auto rng = default_random_engine {rd()} ;
-    shuffle(rows.begin(), rows.end() , rng);
+    auto rd = random_device{};
+    auto rng = default_random_engine{rd()};
+    shuffle(rows.begin(), rows.end(), rng);
     vector<int> out;
     for (int j = 0; j < num; j++)
     {
@@ -143,7 +143,7 @@ void Field::update_zombies_count()
         firstUpdate = false;
     }
 
-    Time time = zombie_clock.getElapsedTime()-startTime;
+    Time time = zombie_clock.getElapsedTime() - startTime;
     float time_elapsed = time.asSeconds();
     if (time_elapsed >= wave_interval)
     {
@@ -187,9 +187,9 @@ void Field::zombie_mover()
 {
     for (int i = 0; i < zombies.size(); i++)
     {
-        for(int j=0 ; j < zombies[i].size() ; j++)
+        for (int j = 0; j < zombies[i].size(); j++)
         {
-        zombies[i][j]->move();
+            zombies[i][j]->move();
         }
     }
 }

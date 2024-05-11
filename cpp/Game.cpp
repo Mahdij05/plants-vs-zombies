@@ -102,16 +102,10 @@ void Game::handle_mouse_press(Event the_event)
         break;
 
     case IN_GAME:
-        if (seed_slots.is_any_seed_selected())
-        {
-            if (field.contains(mouse_position))
-            {
-                // cout << seed_slots.get_selected_seed_name();
-                field.plant(seed_slots.get_selected_seed_name(), mouse_position);
-            }
-        }
+        if (field.contains(mouse_position))
+            field.plant(seed_slots.get_selected_seed_name(), mouse_position);
         else if (seed_slots.contains(mouse_position))
-            seed_slots.select_seed(mouse_position);
+            seed_slots.handle_mouse_press(mouse_position);
         break;
     }
 }

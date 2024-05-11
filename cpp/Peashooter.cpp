@@ -2,7 +2,7 @@
 
 Peashooter::Peashooter(int damage, int hit_rate, int speed) : AttackerPlant(damage, hit_rate, speed)
 {
-    texture.loadFromFile(PICS_PATH + "seed/peashooter_seed.png");
+    texture.loadFromFile(PICS_PATH + "peashooter.png");
     sprite.setTexture(texture);
 }
 
