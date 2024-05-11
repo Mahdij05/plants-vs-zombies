@@ -1,7 +1,7 @@
 #include "../hpp/Field.hpp"
 
 Field::Field()
-    : tiles(TILE_PER_COL), zombies_per_row(TILE_PER_COL, 0) , zombie_clock()
+    : tiles(TILE_PER_COL), zombies_per_row(TILE_PER_COL, 0) , zombie_clock() , zombies(TILE_PER_COL)
 {
     bg_texture.loadFromFile(PICS_PATH + "background.png");
     bg_sprite.setTexture(bg_texture);
@@ -22,7 +22,10 @@ void Field::draw_background(RenderWindow &window)
                 tile.plant->draw(window);
     for (int i = 0; i < zombies.size(); i++)
     {
-        zombies[i]->draw(window);
+        for(int j=0 ; j < zombies[i].size() ; j++)
+        {
+        zombies[i][j]->draw(window);
+        }
     }
 }
 
@@ -122,11 +125,11 @@ void Field::zombie_specifier(int row)
     int random = dist(gen);
     if (random < 20)
     {
-        zombies.push_back(new Zombie(row, 10, 10, 10, 1, "Zombie.png"));
+        zombies[row].push_back(new Zombie(row, 10, 10, 10, 1, "Zombie.png"));
     }
     else
     {
-        zombies.push_back(new Zombie(row, 10, 10, 10, 1, "Yeti.png"));
+        zombies[row].push_back(new Zombie(row, 10, 10, 10, 1, "Yeti.png"));
     }
 }
 
@@ -145,8 +148,6 @@ void Field::update_zombies_count()
     if (time_elapsed >= wave_interval)
     {
         zombies_count += zombies_increase_rate;
-        cout << "TIME : " << time_elapsed << endl;
-        cout << "COUNT" << zombies_count << endl;
         for (int i = 0; i < TILE_PER_COL; i++)
         {
             zombies_per_row[i] += (zombies_count / 5);
@@ -156,10 +157,10 @@ void Field::update_zombies_count()
         {
             zombies_per_row[rows[i]]++;
         }
-        for (int i = 0; i < TILE_PER_COL; i++)
-        {
-            cout << "ROW " << i << " : " << zombies_per_row[i] << endl;
-        }
+        // for (int i = 0; i < TILE_PER_COL; i++)
+        // {
+        //     cout << "ROW " << i << " : " << zombies_per_row[i] << endl;
+        // }
         zombie_clock.restart();
         startTime = zombie_clock.getElapsedTime();
     }
@@ -186,6 +187,9 @@ void Field::zombie_mover()
 {
     for (int i = 0; i < zombies.size(); i++)
     {
-        zombies[i]->move();
+        for(int j=0 ; j < zombies[i].size() ; j++)
+        {
+        zombies[i][j]->move();
+        }
     }
 }

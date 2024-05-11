@@ -41,7 +41,7 @@ private:
     vector<Shot *> shots;
     Texture bg_texture;
     Sprite bg_sprite;
-    vector<Zombie *> zombies;
+    vector<vector<Zombie *> > zombies;
     vector<int> zombies_per_row;
     int attack_time;
     int wave_interval;
