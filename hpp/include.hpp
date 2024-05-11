@@ -5,6 +5,7 @@
 #include <random>
 #include <chrono>
 #include <cmath>
+#include <algorithm>
 #include <SFML/Window.hpp>
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>

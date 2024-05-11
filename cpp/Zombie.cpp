@@ -10,6 +10,7 @@ Zombie ::Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, st
     speed = _speed;
     texture.loadFromFile(PICS_PATH + image_name);
     sprite.setTexture(texture);
+    is_dead = false;
 }
 void Zombie::draw(RenderWindow &window)
 {
@@ -18,4 +19,12 @@ void Zombie::draw(RenderWindow &window)
 void Zombie::move()
 {
     sprite.move(-speed, 0);
+}
+void Zombie::get_hit(int shot_damage)
+{
+    health -= shot_damage;
+    if (health < 0)
+    {
+        is_dead = true;
+    }
 }

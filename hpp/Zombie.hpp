@@ -9,13 +9,14 @@ public:
     Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, string image_path);
     void draw(RenderWindow &window);
     void move();
+    void get_hit(int shot_damage);
 
 private:
-    Vector2i position;
     int damage;
     int health;
     int hit_rate;
     int speed;
+    bool is_dead;
     Texture texture;
     Sprite sprite;
 };

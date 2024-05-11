@@ -1,11 +1,16 @@
 #include "../hpp/Field.hpp"
 
 Field::Field()
-    : tiles(TILE_PER_COL)
+    : tiles(TILE_PER_COL), zombies_per_row(TILE_PER_COL, 0) , zombie_clock()
 {
     bg_texture.loadFromFile(PICS_PATH + "background.png");
     bg_sprite.setTexture(bg_texture);
     tiles_init();
+    attack_time = 100;
+    wave_interval = 10;
+    zombies_count = 1;
+    zombies_increase_rate = 1;
+    zombies_update_time = wave_interval;
 }
 
 void Field::draw_background(RenderWindow &window)
@@ -14,6 +19,17 @@ void Field::draw_background(RenderWindow &window)
     // for (vector<Tile> &row : tiles) add a loop to draw all plants
     // for (Tile &tile : row)
     // tile.plant->draw(window);
+    for (int i = 0; i < zombies.size(); i++)
+    {
+        zombies[i]->draw(window);
+    }
+}
+
+void Field::update(Clock clock)
+{
+    update_zombies_count();
+    zombie_spawner(clock);
+    zombie_mover();
 }
 
 void Field::tiles_init()
@@ -49,31 +65,31 @@ void Field::plant(string seed_name, Vector2i mouse_position)
             {
                 if (seed_name == "sunflower")
                 {
-                    Sunflower *new_sunflower = new Sunflower(0, 0, 0, 0);
-                    sunflowers.push_back(new_sunflower);
-                    tile.is_occupied = true;
-                    tile.plant = new_sunflower;
+                    // Sunflower *new_sunflower = new Sunflower(0, 0, 0);
+                    // sunflowers.push_back(new_sunflower);
+                    // tile.is_occupied = true;
+                    // tile.plant = new_sunflower;
                 }
                 else if (seed_name == "peashooter")
                 {
-                    Peashooter *new_peashooter = new Peashooter();
-                    attacker_plants.push_back(new_peashooter);
-                    tile.is_occupied = true;
-                    tile.plant = new_peashooter;
+                    // Peashooter *new_peashooter = new Peashooter();
+                    // attacker_plants.push_back(new_peashooter);
+                    // tile.is_occupied = true;
+                    // tile.plant = new_peashooter;
                 }
                 else if (seed_name == "snowpea")
                 {
-                    Peashooter *new_snowpea = new Peashooter();
-                    attacker_plants.push_back(new_snowpea);
-                    tile.is_occupied = true;
-                    tile.plant = new_snowpea;
+                    // Peashooter *new_snowpea = new Peashooter();
+                    // attacker_plants.push_back(new_snowpea);
+                    // tile.is_occupied = true;
+                    // tile.plant = new_snowpea;
                 }
                 else if (seed_name == "wallnut")
                 {
-                    Plant *new_wallnut = new Plant(0, 0, 0);
-                    wallnuts.push_back(new_wallnut);
-                    tile.is_occupied = true;
-                    tile.plant = new_wallnut;
+                    // Plant *new_wallnut = new Plant(0,0);
+                    // wallnuts.push_back(new_wallnut);
+                    // tile.is_occupied = true;
+                    // tile.plant = new_wallnut;
                 }
                 else if (seed_name == "melonpult")
                 {
@@ -81,4 +97,93 @@ void Field::plant(string seed_name, Vector2i mouse_position)
                 }
             }
         }
+}
+
+vector<int> Field::generate_random_number(int num)
+{
+    vector<int> rows = {0, 1, 2, 3, 4};
+    auto rd = random_device {} ;
+    auto rng = default_random_engine {rd()} ;
+    shuffle(rows.begin(), rows.end() , rng);
+    vector<int> out;
+    for (int j = 0; j < num; j++)
+    {
+        out.push_back(rows[j]);
+    }
+    return out;
+}
+void Field::zombie_specifier(int row)
+{
+    unsigned seed = chrono::system_clock::now().time_since_epoch().count();
+    mt19937 gen(seed);
+    uniform_int_distribution<int> dist(1, 20);
+    int random = dist(gen);
+    if (random < 20)
+    {
+        zombies.push_back(new Zombie(row, 10, 10, 10, 1, "Zombie.png"));
+    }
+    else
+    {
+        zombies.push_back(new Zombie(row, 10, 10, 10, 1, "Yeti.png"));
+    }
+}
+
+void Field::update_zombies_count()
+{
+    static bool firstUpdate = true;
+    static Time startTime;
+    if (firstUpdate)
+    {
+        startTime = zombie_clock.getElapsedTime();
+        firstUpdate = false;
+    }
+
+    Time time = zombie_clock.getElapsedTime()-startTime;
+    float time_elapsed = time.asSeconds();
+    if (time_elapsed >= wave_interval)
+    {
+        zombies_count += zombies_increase_rate;
+        cout << "TIME : " << time_elapsed << endl;
+        cout << "COUNT" << zombies_count << endl;
+        for (int i = 0; i < TILE_PER_COL; i++)
+        {
+            zombies_per_row[i] += (zombies_count / 5);
+        }
+        vector<int> rows = generate_random_number(zombies_count % 5);
+        for (int i = 0; i < rows.size(); i++)
+        {
+            zombies_per_row[rows[i]]++;
+        }
+        for (int i = 0; i < TILE_PER_COL; i++)
+        {
+            cout << "ROW " << i << " : " << zombies_per_row[i] << endl;
+        }
+        zombie_clock.restart();
+        startTime = zombie_clock.getElapsedTime();
+    }
+}
+
+void Field::zombie_spawner(Clock clock)
+{
+    Time time = clock.getElapsedTime();
+    int time_elapsed = time.asMilliseconds();
+    if (time_elapsed % 1000 < 10)
+    {
+        for (int i = 0; i < zombies_per_row.size(); i++)
+        {
+            if (zombies_per_row[i] != 0)
+            {
+                zombie_specifier(i);
+                zombies_per_row[i]--;
+            }
+        }
+    }
+}
+
+void Field::zombie_mover()
+{
+    for (int i = 0; i < zombies.size(); i++)
+    {
+        zombies[i]->move();
+    }
 }

@@ -48,12 +48,6 @@ private:
     void handle_events();
     void handle_mouse_press(Event the_event);
     void handle_mouse_release(Event the_event);
-    vector<int> generate_random_number(int num);
-    void update_zombies_count(int attack_time, int wave_interval, int initial_zombies, int added_zombie);
-    void zombie_specifier(int row);
-    void zombie_spawner();
-    void zombie_mover();
-    void zombies_draw();
 };
 
 #endif
