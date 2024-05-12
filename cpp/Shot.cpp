@@ -16,6 +16,11 @@ void Shot::move()
     sprite.move(speed, 0);
 }
 
+void Shot::draw(RenderWindow &window)
+{
+    window.draw(sprite);
+}
+
 Pea::Pea(int damage, int speed, Vector2f starting_position) : Shot(damage, speed)
 {
     texture.loadFromFile(PICS_PATH + "pea.png");

@@ -10,6 +10,7 @@ public:
     Shot(int _damage, int _speed);
     virtual void move();
     virtual void hit(Zombie *the_zombie);
+    void draw(RenderWindow &window);
 
 protected:
     Sprite sprite;
