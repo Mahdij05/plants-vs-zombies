@@ -7,9 +7,8 @@ Seed::Seed(string _name, Vector2f position, int _cost)
     texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed.png");
     sprite.setTexture(texture);
     sprite.setPosition(position);
-    price_font.loadFromFile("files/font.ttf");
+    price_font.loadFromFile("files/font/hisfont.ttf");
     price_text.setFont(price_font);
-    cout << "name : " << name << " cost : " << to_string(cost) << endl;
     price_text.setString(to_string(cost));
     price_text.setPosition(sprite.getPosition());
 }
@@ -27,7 +26,7 @@ string Seed::get_name()
 void Seed::draw(RenderWindow &window)
 {
     window.draw(sprite);
-    // window.draw(price_text);
+    window.draw(price_text);
 }
 
 bool Seed::contains(Vector2i mouse_position)
@@ -64,7 +63,7 @@ SeedSlots::SeedSlots()
     sun_supply_text.setFillColor(sf ::Color ::Black);
     sun_supply_text.setPosition(45, 90);
     sun_supply_text.setString("25");
-    sun_supply_text.setStyle(Text:: Bold);
+    sun_supply_text.setStyle(Text::Bold);
 }
 
 void SeedSlots::draw(RenderWindow &window)

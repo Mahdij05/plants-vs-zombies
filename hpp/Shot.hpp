@@ -11,12 +11,15 @@ public:
     virtual void move();
     virtual void hit(Zombie *the_zombie);
     void draw(RenderWindow &window);
+    void handle_intersection(vector<Zombie *> &same_row_zombies);
+    bool is_popped();
 
 protected:
     Sprite sprite;
     Texture texture;
     int damage;
     int speed;
+    bool popped;
 };
 
 class Pea : public Shot

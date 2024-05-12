@@ -10,13 +10,14 @@ public:
     void draw(RenderWindow &window);
     void move();
     void get_hit(int shot_damage);
+    bool is_dead;
+    FloatRect get_rect();
 
 private:
     int damage;
     int health;
     int hit_rate;
     int speed;
-    bool is_dead;
     Texture texture;
     Sprite sprite;
 };

@@ -1,7 +1,7 @@
 #include "../hpp/Field.hpp"
 
 Field::Field()
-    : tiles(TILE_PER_COL), zombies_per_row(TILE_PER_COL, 0), zombie_clock(), zombies(TILE_PER_COL)
+    : tiles(TILE_PER_COL), zombies_per_row(TILE_PER_COL, 0), zombie_clock(), zombies(TILE_PER_COL), shots(TILE_PER_COL)
 {
     bg_texture.loadFromFile(PICS_PATH + "background.png");
     bg_sprite.setTexture(bg_texture);
@@ -20,30 +20,29 @@ void Field::draw_background(RenderWindow &window)
         for (Tile &tile : row)
             if (tile.is_occupied == true)
                 tile.plant->draw(window);
+
     for (int i = 0; i < zombies.size(); i++)
-    {
         for (int j = 0; j < zombies[i].size(); j++)
-        {
             zombies[i][j]->draw(window);
-        }
-    }
-    for (Shot *shot : shots)
-        shot->draw(window);
+
+    for (auto &row : shots)
+        for (Shot *shot : row)
+            shot->draw(window);
 }
 
 void Field::update()
 {
+    // handle_intersections();
     update_zombies_count();
     zombie_spawner();
     zombie_mover();
+
     for (AttackerPlant *attacker_plant : attacker_plants)
         attacker_plant->update(shots);
-    // cout << "PROJECTILES NUM :   " << shots.size() << endl;
-    for (Shot *shot : shots)
-    {
-        shot->move();
-        // cout << "in for" << endl;
-    }
+
+    for (auto &row : shots)
+        for (Shot *shot : row)
+            shot->move();
     // for (Sunflower *sunflower : sunflowers)
     // sunflower->update();
     // for (Plant *wallnut : wallnuts)
@@ -60,6 +59,8 @@ void Field::tiles_init()
         {
             tiles[i][j].position = {TOP_LEFT_X + (TILE_WIDTH * j), TOP_LEFT_Y + (TILE_HEIGHT * i)};
             tiles[i][j].rect = IntRect(tiles[i][j].position.x, tiles[i][j].position.y, TILE_WIDTH, TILE_HEIGHT);
+            tiles[i][j].row = i;
+            tiles[i][j].col = j;
         }
 }
 
@@ -188,12 +189,8 @@ void Field::zombie_spawner()
 void Field::zombie_mover()
 {
     for (int i = 0; i < zombies.size(); i++)
-    {
         for (int j = 0; j < zombies[i].size(); j++)
-        {
             zombies[i][j]->move();
-        }
-    }
 }
 
 void Field::plant_sunflower(Tile &tile)
@@ -201,6 +198,7 @@ void Field::plant_sunflower(Tile &tile)
     Sunflower *new_sunflower = new Sunflower(0, 0, 0);
     sunflowers.push_back(new_sunflower);
     new_sunflower->set_position(tile.position);
+    new_sunflower->set_row(tile.row);
     tile.is_occupied = true;
     tile.plant = new_sunflower;
 }
@@ -210,15 +208,17 @@ void Field::plant_peashooter(Tile &tile)
     Peashooter *new_peashooter = new Peashooter(10, 2, 10);
     attacker_plants.push_back(new_peashooter);
     new_peashooter->set_position(tile.position);
+    new_peashooter->set_row(tile.row);
     tile.is_occupied = true;
     tile.plant = new_peashooter;
 }
 
 void Field::plant_snowpea(Tile &tile)
 {
-    Snowpea *new_snowpea = new Snowpea(10, 4, 10);
+    Snowpea *new_snowpea = new Snowpea(100, 4, 10);
     attacker_plants.push_back(new_snowpea);
     new_snowpea->set_position(tile.position);
+    new_snowpea->set_row(tile.row);
     tile.is_occupied = true;
     tile.plant = new_snowpea;
 }
@@ -229,6 +229,7 @@ void Field::plant_wallnut(Tile &tile)
     new_wallnut->become_wallnut();
     wallnuts.push_back(new_wallnut);
     new_wallnut->set_position(tile.position);
+    new_wallnut->set_row(tile.row);
     tile.is_occupied = true;
     tile.plant = new_wallnut;
 }
@@ -243,3 +244,19 @@ void Field::tick()
     for (Plant *wallnut : wallnuts)
         wallnut->tick();
 }
+
+// void Field::handle_intersections()
+// {
+// for (int i = 0; i < shots.size(); i++)
+// for (int j = 0; j < shots[i].size(); j++)
+// {
+// shots[i][j]->handle_intersection(zombies[i]);
+// if (shots[i][j]->is_popped())
+// {
+// cout << "HERER";
+// shots[i].erase(shots[i].begin() + j);
+// j--;
+// }
+// }
+// cout << "i , j , k : " << i << j << k;
+// }

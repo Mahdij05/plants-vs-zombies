@@ -7,7 +7,7 @@ AttackerPlant::AttackerPlant(int _damage, int _hit_rate, int _speed) : Plant(hp,
     speed = _speed;
 }
 
-void AttackerPlant::update(vector<Shot *> &shots)
+void AttackerPlant::update(vector<vector<Shot *>> &shots)
 {
     if (passed_time % hit_rate == 0 && passed_time != 0)
     {

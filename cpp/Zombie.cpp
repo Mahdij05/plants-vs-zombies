@@ -28,3 +28,8 @@ void Zombie::get_hit(int shot_damage)
         is_dead = true;
     }
 }
+
+FloatRect Zombie::get_rect()
+{
+    return sprite.getGlobalBounds();
+}
