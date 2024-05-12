@@ -24,11 +24,20 @@ void Game::run()
     exit(0);
 }
 
+void Game::tick()
+{
+    field.tick();
+    seed_slots.tick();
+    clock.restart();
+}
+
 void Game::update()
 {
     switch (state)
     {
     case (IN_GAME):
+        if (clock.getElapsedTime().asSeconds() >= 1)
+            tick();
         field.update();
         update_suns();
         break;
@@ -167,7 +176,7 @@ void Game::update_suns()
     {
         if (suns[i]->is_out())
         {
-            delete suns[i] ;
+            delete suns[i];
             suns.erase(suns.begin() + i);
         }
         suns[i]->fall(sun_speed);

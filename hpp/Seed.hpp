@@ -6,7 +6,7 @@
 class Seed
 {
 public:
-    Seed(string image_name, Vector2f position);
+    Seed(string image_name, Vector2f position, int _cost);
     void draw(RenderWindow &window);
     Sprite get_sprite();
     string get_name();
@@ -17,6 +17,8 @@ public:
 private:
     Texture texture;
     Sprite sprite;
+    Font price_font;
+    Text price_text;
     string name;
     int cost;
 };
@@ -30,9 +32,11 @@ public:
     void handle_mouse_press(Vector2i mouse_position);
     Seed *find_seed_by_name(string seed_name);
     string get_selected_seed_name();
+    void tick();
 
 private:
     bool seed_selected;
+    int passed_time;
     string selected_seed_name;
     Seed seeds[NUM_OF_PLANTS_TYPE];
     Texture background_texture;

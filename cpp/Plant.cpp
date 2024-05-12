@@ -2,6 +2,7 @@
 
 Plant::Plant(int _hp, int _cooldown)
 {
+    passed_time = 0;
     hp = _hp;
     cooldown_time = _cooldown;
 }
@@ -21,4 +22,9 @@ void Plant::become_wallnut()
 {
     texture.loadFromFile(PICS_PATH + "wallnut.png");
     sprite.setTexture(texture);
+}
+
+void Plant::tick()
+{
+    passed_time++;
 }

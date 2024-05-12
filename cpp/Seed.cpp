@@ -1,11 +1,17 @@
 #include "../hpp/Seed.hpp"
 
-Seed::Seed(string _name, Vector2f position)
+Seed::Seed(string _name, Vector2f position, int _cost)
 {
+    cost = _cost;
     name = _name;
     texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed.png");
     sprite.setTexture(texture);
     sprite.setPosition(position);
+    price_font.loadFromFile("files/font.ttf");
+    price_text.setFont(price_font);
+    cout << "name : " << name << " cost : " << to_string(cost) << endl;
+    price_text.setString(to_string(cost));
+    price_text.setPosition(sprite.getPosition());
 }
 
 Sprite Seed::get_sprite()
@@ -21,6 +27,7 @@ string Seed::get_name()
 void Seed::draw(RenderWindow &window)
 {
     window.draw(sprite);
+    // window.draw(price_text);
 }
 
 bool Seed::contains(Vector2i mouse_position)
@@ -40,16 +47,17 @@ void Seed::deselect()
 }
 
 SeedSlots::SeedSlots()
-    : seeds{Seed("sunflower", SUNFLOWER_SEED_POS),
-            Seed("peashooter", PEASHOOTER_SEED_POS),
-            Seed("snowpea", SNOWPEA_SEED_POS),
-            Seed("wallnut", WALLNUT_SEED_POS),
-            Seed("melonpult", MELONPULT_SEED_POS)},
+    : seeds{Seed("sunflower", SUNFLOWER_SEED_POS, 50),
+            Seed("peashooter", PEASHOOTER_SEED_POS, 100),
+            Seed("snowpea", SNOWPEA_SEED_POS, 175),
+            Seed("wallnut", WALLNUT_SEED_POS, 50),
+            Seed("melonpult", MELONPULT_SEED_POS, 300)},
       seed_selected(false)
 {
     background_texture.loadFromFile(PICS_PATH + "seed/seed_slots.png");
     background_sprite.setTexture(background_texture);
     background_sprite.setPosition(SEED_SLOTS_POS);
+    passed_time = 0;
 }
 
 void SeedSlots::draw(RenderWindow &window)
@@ -103,4 +111,9 @@ Seed *SeedSlots::find_seed_by_name(string seed_name)
         if (seeds[i].get_name() == seed_name)
             return &seeds[i];
     return NULL;
+}
+
+void SeedSlots::tick()
+{
+    passed_time++;
 }

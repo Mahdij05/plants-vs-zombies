@@ -14,6 +14,7 @@ void Shot::hit(Zombie *the_zombie)
 void Shot::move()
 {
     sprite.move(speed, 0);
+    // cout << sprite.getPosition().x << " , " << sprite.getPosition().y << endl;
 }
 
 void Shot::draw(RenderWindow &window)

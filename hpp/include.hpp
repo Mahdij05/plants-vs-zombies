@@ -28,6 +28,7 @@ const Vector2f SNOWPEA_SEED_POS = {28, 322};
 const Vector2f WALLNUT_SEED_POS = {28, 416};
 const Vector2f MELONPULT_SEED_POS = {28, 511};
 const Vector2f SEED_SLOTS_POS = {11, 2};
+const Vector2f PEASHOOTER_SHOT_OFFSET = {0, 0};
 const float SUNFLOWER_SCALE = 0.07;
 const float BACKGROUND_SCALE = 1.4;
 const float TOP_LEFT_X = 257;

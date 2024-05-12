@@ -45,10 +45,11 @@ private:
     Sprite main_menu_sprite;
     IntRect start_button;
     SeedSlots seed_slots;
-    sf::Clock clock;
+    Clock clock;
     Clock sun_clock;
     vector<Sun *> suns;
     void read_settings();
+    void tick();
     void update();
     void render();
     void handle_events();

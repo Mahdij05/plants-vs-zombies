@@ -36,6 +36,18 @@ void Field::update()
     update_zombies_count();
     zombie_spawner();
     zombie_mover();
+    for (AttackerPlant *attacker_plant : attacker_plants)
+        attacker_plant->update(shots);
+    // cout << "PROJECTILES NUM :   " << shots.size() << endl;
+    for (Shot *shot : shots)
+    {
+        shot->move();
+        // cout << "in for" << endl;
+    }
+    // for (Sunflower *sunflower : sunflowers)
+    // sunflower->update();
+    // for (Plant *wallnut : wallnuts)
+    // wallnut->update();
 }
 
 void Field::tiles_init()
@@ -195,7 +207,7 @@ void Field::plant_sunflower(Tile &tile)
 
 void Field::plant_peashooter(Tile &tile)
 {
-    Peashooter *new_peashooter = new Peashooter(10, 4, 10);
+    Peashooter *new_peashooter = new Peashooter(10, 2, 10);
     attacker_plants.push_back(new_peashooter);
     new_peashooter->set_position(tile.position);
     tile.is_occupied = true;
@@ -219,4 +231,15 @@ void Field::plant_wallnut(Tile &tile)
     new_wallnut->set_position(tile.position);
     tile.is_occupied = true;
     tile.plant = new_wallnut;
+}
+
+void Field::tick()
+{
+    passed_time++;
+    for (AttackerPlant *attacker_plant : attacker_plants)
+        attacker_plant->tick();
+    for (Sunflower *sunflower : sunflowers)
+        sunflower->tick();
+    for (Plant *wallnut : wallnuts)
+        wallnut->tick();
 }

@@ -38,6 +38,7 @@ public:
     void zombie_spawner();
     void zombie_mover();
     void zombies_draw();
+    void tick();
 
 private:
     vector<vector<Tile>> tiles;
@@ -53,6 +54,7 @@ private:
     int wave_interval;
     int zombies_count;
     int zombies_increase_rate;
+    int passed_time;
     Clock zombie_clock;
     Clock zombie_clock_2;
     float zombies_update_time;
