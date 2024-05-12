@@ -1,21 +1,20 @@
 #include "include.hpp"
 
-#ifndef ZOMBIE_HPP
-#define ZOMBIE_HPP
+#ifndef SUN_HPP
+#define SUN_HPP
 
 class Sun
 {
-    public:
-    
+public:
+    Sun();
+    void fall(int speed);
+    void set_initial_position();
+    void draw(RenderWindow &window);
+    bool is_out();
 
-
-
-    private: 
+private:
     Texture texture;
     Sprite sprite;
-
-
 };
-
 
 #endif

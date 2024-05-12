@@ -14,4 +14,4 @@ total-time wave-interval zombies-starting-count zombies-increase-rate
 100 10 3 1
 SUN:
 vertical-speed interval
-10 10
+1 10

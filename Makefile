@@ -1,6 +1,6 @@
 CXX = g++ -g -std=c++20
 
-FILES = build/PVZ.o build/Game.o build/Field.o build/Plant.o build/Sunflower.o build/Zombie.o build/Seed.o build/AttackerPlant.o build/Shot.o build/Peashooter.o
+FILES = build/PVZ.o build/Game.o build/Field.o build/Plant.o build/Sunflower.o build/Zombie.o build/Seed.o build/AttackerPlant.o build/Shot.o build/Peashooter.o build/Sun.o
 SFMLFLAGS = -lsfml-graphics -lsfml-window -lsfml-system
 EXE = pvz.out
 INCLUDE_HPP = hpp/include.hpp
@@ -29,6 +29,8 @@ build/Shot.o: cpp/Shot.cpp hpp/Shot.hpp $(INCLUDE_HPP)
 build/AttackerPlant.o: cpp/AttackerPlant.cpp hpp/AttackerPlant.hpp $(INCLUDE_HPP)
 	$(CXX) -c $< -o $@
 build/Peashooter.o: cpp/Peashooter.cpp hpp/Peashooter.hpp $(INCLUDE_HPP)
+	$(CXX) -c $< -o $@
+build/Sun.o: cpp/Sun.cpp hpp/Sun.hpp $(INCLUDE_HPP)
 	$(CXX) -c $< -o $@
 .PHONY: all clean
 

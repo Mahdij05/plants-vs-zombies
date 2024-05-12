@@ -29,7 +29,8 @@ void Game::update()
     switch (state)
     {
     case (IN_GAME):
-        field.update(clock);
+        field.update();
+        update_suns();
         break;
     case (PAUSE_MENU):
         break;
@@ -52,6 +53,7 @@ void Game::render()
     case (IN_GAME):
         field.draw_background(window);
         seed_slots.draw(window);
+        draw_suns();
         break;
     case (PAUSE_MENU):
         break;
@@ -139,4 +141,43 @@ void Game::read_settings()
     getline(settings_file, temp);
     settings_file >> settings.sun_speed >> settings.sun_interval;
     settings_file.close();
+}
+
+void Game::update_suns()
+{
+    int sun_speed = settings.sun_speed;
+    int sun_interval = settings.sun_interval;
+    static bool firstUpdate = true;
+    static Time startTime;
+    if (firstUpdate)
+    {
+        startTime = sun_clock.getElapsedTime();
+        firstUpdate = false;
+    }
+
+    Time time = sun_clock.getElapsedTime() - startTime;
+    float time_elapsed = time.asSeconds();
+    if (time_elapsed >= sun_interval)
+    {
+        suns.push_back(new Sun());
+        sun_clock.restart();
+        startTime = sun_clock.getElapsedTime();
+    }
+    for (int i = 0; i < suns.size(); i++)
+    {
+        if (suns[i]->is_out())
+        {
+            delete suns[i] ;
+            suns.erase(suns.begin() + i);
+        }
+        suns[i]->fall(sun_speed);
+    }
+}
+
+void Game::draw_suns()
+{
+    for (int i = 0; i < suns.size(); i++)
+    {
+        suns[i]->draw(window);
+    }
 }

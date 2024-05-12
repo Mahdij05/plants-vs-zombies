@@ -31,10 +31,10 @@ void Field::draw_background(RenderWindow &window)
         shot->draw(window);
 }
 
-void Field::update(Clock clock)
+void Field::update()
 {
     update_zombies_count();
-    zombie_spawner(clock);
+    zombie_spawner();
     zombie_mover();
 }
 
@@ -147,11 +147,18 @@ void Field::update_zombies_count()
     }
 }
 
-void Field::zombie_spawner(Clock clock)
+void Field::zombie_spawner()
 {
-    Time time = clock.getElapsedTime();
-    int time_elapsed = time.asMilliseconds();
-    if (time_elapsed % 1000 < 10)
+    static bool firstUpdate = true;
+    static Time startTime;
+    if (firstUpdate)
+    {
+        startTime = zombie_clock_2.getElapsedTime();
+        firstUpdate = false;
+    }
+    Time time = zombie_clock_2.getElapsedTime() - startTime;
+    float time_elapsed = time.asSeconds();
+    if (time_elapsed > 1)
     {
         for (int i = 0; i < zombies_per_row.size(); i++)
         {
@@ -161,6 +168,8 @@ void Field::zombie_spawner(Clock clock)
                 zombies_per_row[i]--;
             }
         }
+        zombie_clock_2.restart();
+        startTime = zombie_clock_2.getElapsedTime();
     }
 }
 
