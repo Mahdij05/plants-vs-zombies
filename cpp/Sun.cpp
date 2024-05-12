@@ -1,12 +1,13 @@
 #include "../hpp/Sun.hpp"
-Sun::Sun()
+Sun::Sun(int _speed)
 {
     texture.loadFromFile(PICS_PATH + "sun.png");
     sprite.setTexture(texture);
     set_initial_position();
+    speed=_speed;
 }
 
-void Sun::fall(int speed)
+void Sun::fall()
 {
     sprite.move(0, speed);
 }
@@ -27,6 +28,19 @@ bool Sun ::is_out()
 {
     if (sprite.getPosition().y > BOTTOM_RIGHT_Y +  SUN_SHIFT)
         return true;
+    else if(sprite.getPosition().y < TOP_LEFT_Y - SUN_SHIFT)
+        return true;
     else
         return false;
+}
+
+bool Sun:: contains(Vector2i mouse_position)
+{
+    Vector2f mouse_position_f(static_cast<float>(mouse_position.x), static_cast<float>(mouse_position.y));
+    return sprite.getGlobalBounds().contains(mouse_position_f);
+}
+
+void Sun:: reverse_speed()
+{
+    speed = -5 * speed;
 }

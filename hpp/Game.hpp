@@ -48,6 +48,7 @@ private:
     sf::Clock clock;
     Clock sun_clock;
     vector<Sun *> suns;
+    int sun_supply;
     void read_settings();
     void update();
     void render();
@@ -56,6 +57,7 @@ private:
     void handle_mouse_release(Event the_event);
     void update_suns();
     void draw_suns();
+    void handle_suns_press(Vector2i mouse_position);
 };
 
 #endif

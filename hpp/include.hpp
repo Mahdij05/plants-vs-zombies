@@ -28,6 +28,7 @@ const Vector2f SNOWPEA_SEED_POS = {28, 322};
 const Vector2f WALLNUT_SEED_POS = {28, 416};
 const Vector2f MELONPULT_SEED_POS = {28, 511};
 const Vector2f SEED_SLOTS_POS = {11, 2};
+const Vector2f SUN_BOX_POS = {45, 40};
 const float SUNFLOWER_SCALE = 0.07;
 const float BACKGROUND_SCALE = 1.4;
 const float TOP_LEFT_X = 257;
@@ -52,5 +53,6 @@ const int MELONPULT = 4;
 const int NORMAL = 0;
 const int GIANT = 1;
 const int SUN_SHIFT = 100;
+const int SUN_PRICE = 25;
 
 #endif

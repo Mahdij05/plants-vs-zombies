@@ -6,15 +6,18 @@
 class Sun
 {
 public:
-    Sun();
-    void fall(int speed);
+    Sun(int _speed);
+    void fall();
     void set_initial_position();
     void draw(RenderWindow &window);
     bool is_out();
+    bool contains(Vector2i mouse_position);
+    void reverse_speed();
 
 private:
     Texture texture;
     Sprite sprite;
+    int speed;
 };
 
 #endif
