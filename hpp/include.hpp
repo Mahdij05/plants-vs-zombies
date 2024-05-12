@@ -51,6 +51,6 @@ const int WALLNUT = 3;
 const int MELONPULT = 4;
 const int NORMAL = 0;
 const int GIANT = 1;
-const int SUN_SHIFT = 40 ;
+const int SUN_SHIFT = 100;
 
 #endif

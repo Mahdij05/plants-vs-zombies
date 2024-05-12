@@ -24,12 +24,12 @@ public:
     bool contains(Vector2i mouse_position);
     void plant(string seed_name, Vector2i mouse_position);
     void tiles_init();
-    void update(Clock clock);
+    void update();
     vector<vector<Tile>> get_tiles();
     vector<int> generate_random_number(int num);
     void update_zombies_count();
     void zombie_specifier(int row);
-    void zombie_spawner(Clock clock);
+    void zombie_spawner();
     void zombie_mover();
     void zombies_draw();
 
@@ -48,6 +48,7 @@ private:
     int zombies_count;
     int zombies_increase_rate;
     Clock zombie_clock;
+    Clock zombie_clock_2;
     float zombies_update_time;
 };
 

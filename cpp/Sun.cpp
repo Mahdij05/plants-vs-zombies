@@ -1,18 +1,32 @@
 #include "../hpp/Sun.hpp"
-Sun:: Sun()
+Sun::Sun()
 {
     texture.loadFromFile(PICS_PATH + "sun.png");
     sprite.setTexture(texture);
+    set_initial_position();
 }
 
-void Sun:: fall(int speed)
+void Sun::fall(int speed)
 {
-    sprite.move(0,speed);
+    sprite.move(0, speed);
 }
-void Sun:: set_initial_position() 
+void Sun::set_initial_position()
 {
     unsigned seed = chrono::system_clock::now().time_since_epoch().count();
     mt19937 gen(seed);
     uniform_int_distribution<int> dist(TOP_LEFT_X, BOTTOM_RIGHT_X);
-    sprite.setPosition(dist(gen), TOP_LEFT_Y - SUN_SHIFT);
+    sprite.setPosition(dist(gen) - SUN_SHIFT, TOP_LEFT_Y -  SUN_SHIFT);
+}
+
+void Sun::draw(RenderWindow &window)
+{
+    window.draw(sprite);
+}
+
+bool Sun ::is_out()
+{
+    if (sprite.getPosition().y > BOTTOM_RIGHT_Y +  SUN_SHIFT)
+        return true;
+    else
+        return false;
 }

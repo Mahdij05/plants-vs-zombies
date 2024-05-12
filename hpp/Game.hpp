@@ -55,6 +55,7 @@ private:
     void handle_mouse_press(Event the_event);
     void handle_mouse_release(Event the_event);
     void update_suns();
+    void draw_suns();
 };
 
 #endif
