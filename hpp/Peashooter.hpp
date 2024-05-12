@@ -15,4 +15,13 @@ public:
 private:
 };
 
+class Snowpea : public AttackerPlant
+{
+public:
+    Snowpea(int damage, int hit_rate, int speed);
+    void shoot(vector<Shot *> shots);
+
+private:
+};
+
 #endif

@@ -16,3 +16,9 @@ void Plant::set_position(Vector2f pos)
     position = pos;
     sprite.setPosition(position);
 }
+
+void Plant::become_wallnut()
+{
+    texture.loadFromFile(PICS_PATH + "wallnut.png");
+    sprite.setTexture(texture);
+}

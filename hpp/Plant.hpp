@@ -9,6 +9,7 @@ public:
     Plant(int _hp, int _cooldown);
     void draw(RenderWindow &window);
     void set_position(Vector2f pos);
+    void become_wallnut();
 
 protected:
     Vector2f position;

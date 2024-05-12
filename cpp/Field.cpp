@@ -70,34 +70,13 @@ void Field::plant(string seed_name, Vector2i mouse_position)
             if (tile.rect.contains(mouse_position) && tile.is_occupied == false)
             {
                 if (seed_name == "sunflower")
-                {
-                    // Sunflower *new_sunflower = new Sunflower(0, 0, 0, 0);
-                    // sunflowers.push_back(new_sunflower);
-                    // tile.is_occupied = true;
-                    // tile.plant = new_sunflower;
-                }
+                    plant_sunflower(tile);
                 else if (seed_name == "peashooter")
-                {
-                    Peashooter *new_peashooter = new Peashooter(10, 4, 10);
-                    attacker_plants.push_back(new_peashooter);
-                    new_peashooter->set_position(tile.position);
-                    tile.is_occupied = true;
-                    tile.plant = new_peashooter;
-                }
+                    plant_peashooter(tile);
                 else if (seed_name == "snowpea")
-                {
-                    // Peashooter *new_snowpea = new Peashooter();
-                    // attacker_plants.push_back(new_snowpea);
-                    // tile.is_occupied = true;
-                    // tile.plant = new_snowpea;
-                }
+                    plant_snowpea(tile);
                 else if (seed_name == "wallnut")
-                {
-                    // Plant *new_wallnut = new Plant(0, 0, 0);
-                    // wallnuts.push_back(new_wallnut);
-                    // tile.is_occupied = true;
-                    // tile.plant = new_wallnut;
-                }
+                    plant_wallnut(tile);
                 else if (seed_name == "melonpult")
                 {
                     // attacker_plants.push_back(new Melonpult());
@@ -194,4 +173,41 @@ void Field::zombie_mover()
             zombies[i][j]->move();
         }
     }
+}
+
+void Field::plant_sunflower(Tile &tile)
+{
+    Sunflower *new_sunflower = new Sunflower(0, 0, 0);
+    sunflowers.push_back(new_sunflower);
+    new_sunflower->set_position(tile.position);
+    tile.is_occupied = true;
+    tile.plant = new_sunflower;
+}
+
+void Field::plant_peashooter(Tile &tile)
+{
+    Peashooter *new_peashooter = new Peashooter(10, 4, 10);
+    attacker_plants.push_back(new_peashooter);
+    new_peashooter->set_position(tile.position);
+    tile.is_occupied = true;
+    tile.plant = new_peashooter;
+}
+
+void Field::plant_snowpea(Tile &tile)
+{
+    Snowpea *new_snowpea = new Snowpea(10, 4, 10);
+    attacker_plants.push_back(new_snowpea);
+    new_snowpea->set_position(tile.position);
+    tile.is_occupied = true;
+    tile.plant = new_snowpea;
+}
+
+void Field::plant_wallnut(Tile &tile)
+{
+    Plant *new_wallnut = new Plant(100, 10);
+    new_wallnut->become_wallnut();
+    wallnuts.push_back(new_wallnut);
+    new_wallnut->set_position(tile.position);
+    tile.is_occupied = true;
+    tile.plant = new_wallnut;
 }

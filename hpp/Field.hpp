@@ -3,6 +3,7 @@
 #include "AttackerPlant.hpp"
 #include "Peashooter.hpp"
 #include "Zombie.hpp"
+#include "Plant.hpp"
 
 #ifndef FIELD_HPP
 #define FIELD_HPP
@@ -23,6 +24,11 @@ public:
     void draw_background(RenderWindow &window);
     bool contains(Vector2i mouse_position);
     void plant(string seed_name, Vector2i mouse_position);
+    void plant_sunflower(Tile &tile);
+    void plant_peashooter(Tile &tile);
+    void plant_snowpea(Tile &tile);
+    void plant_wallnut(Tile &tile);
+    void plant_melonpult(Tile &tile);
     void tiles_init();
     void update(Clock clock);
     vector<vector<Tile>> get_tiles();
@@ -41,7 +47,7 @@ private:
     vector<Shot *> shots;
     Texture bg_texture;
     Sprite bg_sprite;
-    vector<vector<Zombie *> > zombies;
+    vector<vector<Zombie *>> zombies;
     vector<int> zombies_per_row;
     int attack_time;
     int wave_interval;

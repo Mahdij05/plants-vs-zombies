@@ -28,7 +28,7 @@ public:
 class SnowpeaShot : public Shot
 {
 public:
-    SnowpeaShot(int damage, int speed);
+    SnowpeaShot(int damage, int speed, Vector2f starting_position);
     void hit();
 
 private:
