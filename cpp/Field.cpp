@@ -27,6 +27,8 @@ void Field::draw_background(RenderWindow &window)
             zombies[i][j]->draw(window);
         }
     }
+    for (Shot *shot : shots)
+        shot->draw(window);
 }
 
 void Field::update()
