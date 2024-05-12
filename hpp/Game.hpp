@@ -5,6 +5,7 @@
 #include "Sunflower.hpp"
 #include "Seed.hpp"
 #include "Zombie.hpp"
+#include "Sun.hpp"
 
 #ifndef GAME_HPP
 #define GAME_HPP
@@ -45,12 +46,15 @@ private:
     IntRect start_button;
     SeedSlots seed_slots;
     sf::Clock clock;
+    Clock sun_clock;
+    vector<Sun *> suns;
     void read_settings();
     void update();
     void render();
     void handle_events();
     void handle_mouse_press(Event the_event);
     void handle_mouse_release(Event the_event);
+    void update_suns();
 };
 
 #endif
