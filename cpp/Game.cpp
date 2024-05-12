@@ -11,6 +11,7 @@ Game::Game(int width, int height)
     main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
     main_menu_sprite.setTexture(main_menu_texture);
     read_settings();
+    sun_supply=0;
 }
 
 void Game::run()
@@ -114,7 +115,10 @@ void Game::handle_mouse_press(Event the_event)
 
     case IN_GAME:
         if (field.contains(mouse_position))
+        {
             field.plant(seed_slots.get_selected_seed_name(), mouse_position);
+            handle_suns_press(mouse_position);
+        }
         else if (seed_slots.contains(mouse_position))
             seed_slots.handle_mouse_press(mouse_position);
         break;
@@ -168,7 +172,7 @@ void Game::update_suns()
     float time_elapsed = time.asSeconds();
     if (time_elapsed >= sun_interval)
     {
-        suns.push_back(new Sun());
+        suns.push_back(new Sun(sun_speed));
         sun_clock.restart();
         startTime = sun_clock.getElapsedTime();
     }
@@ -179,8 +183,12 @@ void Game::update_suns()
             delete suns[i];
             suns.erase(suns.begin() + i);
         }
-        suns[i]->fall(sun_speed);
     }
+    for (int i = 0; i < suns.size(); i++)
+    {
+       suns[i]->fall();
+    }
+
 }
 
 void Game::draw_suns()
@@ -188,5 +196,17 @@ void Game::draw_suns()
     for (int i = 0; i < suns.size(); i++)
     {
         suns[i]->draw(window);
+    }
+}
+
+void Game::handle_suns_press(Vector2i mouse_position)
+{
+    for (int i = 0; i < suns.size(); i++)
+    {
+        if (suns[i]->contains(mouse_position))
+        {
+            suns[i]->reverse_speed();
+            sun_supply += SUN_PRICE;
+        }
     }
 }

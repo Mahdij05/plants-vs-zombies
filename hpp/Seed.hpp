@@ -41,6 +41,9 @@ private:
     Seed seeds[NUM_OF_PLANTS_TYPE];
     Texture background_texture;
     Sprite background_sprite;
+    Font sun_supply_font;
+    Text sun_supply_text;
+
 };
 
 #endif

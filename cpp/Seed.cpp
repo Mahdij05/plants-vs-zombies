@@ -58,11 +58,19 @@ SeedSlots::SeedSlots()
     background_sprite.setTexture(background_texture);
     background_sprite.setPosition(SEED_SLOTS_POS);
     passed_time = 0;
+    sun_supply_font.loadFromFile(FONTS_PATH + "hisfont.ttf");
+    sun_supply_text.setFont(sun_supply_font);
+    sun_supply_text.setCharacterSize(20);
+    sun_supply_text.setFillColor(sf ::Color ::Black);
+    sun_supply_text.setPosition(45, 90);
+    sun_supply_text.setString("25");
+    sun_supply_text.setStyle(Text:: Bold);
 }
 
 void SeedSlots::draw(RenderWindow &window)
 {
     window.draw(background_sprite);
+    window.draw(sun_supply_text);
     for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
         seeds[i].draw(window);
 }
