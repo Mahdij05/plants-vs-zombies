@@ -64,7 +64,7 @@ SeedSlots::SeedSlots()
     sun_supply_text.setFillColor(sf ::Color ::Black);
     sun_supply_text.setPosition(45, 90);
     sun_supply_text.setString("25");
-    sun_supply_text.setStyle(Text:: Bold);
+    sun_supply_text.setStyle(Text::Bold);
 }
 
 void SeedSlots::draw(RenderWindow &window)
