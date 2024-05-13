@@ -17,7 +17,8 @@ public:
 private:
     Texture texture;
     Sprite sprite;
-    int speed;
+    float speed_y;
+    float speed_x;
 };
 
 #endif
