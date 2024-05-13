@@ -11,7 +11,9 @@ Game::Game(int width, int height)
     main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
     main_menu_sprite.setTexture(main_menu_texture);
     read_settings();
-    sun_supply=0;
+    sun_supply = 0;
+    sun_collected_buffer.loadFromFile(AUDIO_PATH + "sun_collected.ogg");
+    sun_collected_sound.setBuffer(sun_collected_buffer);
 }
 
 void Game::run()
@@ -186,9 +188,8 @@ void Game::update_suns()
     }
     for (int i = 0; i < suns.size(); i++)
     {
-       suns[i]->fall();
+        suns[i]->fall();
     }
-
 }
 
 void Game::draw_suns()
@@ -205,6 +206,7 @@ void Game::handle_suns_press(Vector2i mouse_position)
     {
         if (suns[i]->contains(mouse_position))
         {
+            sun_collected_sound.play();
             suns[i]->reverse_speed();
             sun_supply += SUN_PRICE;
         }

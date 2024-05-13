@@ -48,6 +48,8 @@ private:
     Clock clock;
     Clock sun_clock;
     vector<Sun *> suns;
+    SoundBuffer sun_collected_buffer;
+    Sound sun_collected_sound;
     int sun_supply;
     void read_settings();
     void tick();
