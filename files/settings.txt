@@ -1,7 +1,7 @@
 ZOMBIES:
 type damage hp hit-rate speed
 normal 10 50 5 7
-giant 20 50 6 5
+giant 20 150 6 5
 PLANTS:
 type damage hp cool-down hit-rate speed price
 sunflower 5 40 5 5 7 4
