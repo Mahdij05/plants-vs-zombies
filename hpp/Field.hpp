@@ -12,6 +12,8 @@ typedef struct Tile
 {
     Vector2f position;
     bool is_occupied = false;
+    int row;
+    int col;
     IntRect rect;
     Plant *plant;
 } Tile;
@@ -41,11 +43,12 @@ public:
     void tick();
 
 private:
+    void handle_intersections();
     vector<vector<Tile>> tiles;
     vector<AttackerPlant *> attacker_plants;
     vector<Plant *> wallnuts;
     vector<Sunflower *> sunflowers;
-    vector<Shot *> shots;
+    vector<vector<Shot *>> shots;
     Texture bg_texture;
     Sprite bg_sprite;
     vector<vector<Zombie *>> zombies;

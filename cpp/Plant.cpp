@@ -28,3 +28,8 @@ void Plant::tick()
 {
     passed_time++;
 }
+
+void Plant::set_row(int _row)
+{
+    row = _row;
+}
