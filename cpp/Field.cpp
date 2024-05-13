@@ -32,7 +32,7 @@ void Field::draw_background(RenderWindow &window)
 
 void Field::update()
 {
-    // handle_intersections();
+    handle_intersections();
     update_zombies_count();
     zombie_spawner();
     zombie_mover();
@@ -205,7 +205,7 @@ void Field::plant_sunflower(Tile &tile)
 
 void Field::plant_peashooter(Tile &tile)
 {
-    Peashooter *new_peashooter = new Peashooter(10, 2, 10);
+    Peashooter *new_peashooter = new Peashooter(5, 2, 3);
     attacker_plants.push_back(new_peashooter);
     new_peashooter->set_position(tile.position);
     new_peashooter->set_row(tile.row);
@@ -215,7 +215,7 @@ void Field::plant_peashooter(Tile &tile)
 
 void Field::plant_snowpea(Tile &tile)
 {
-    Snowpea *new_snowpea = new Snowpea(100, 4, 10);
+    Snowpea *new_snowpea = new Snowpea(5, 4, 3);
     attacker_plants.push_back(new_snowpea);
     new_snowpea->set_position(tile.position);
     new_snowpea->set_row(tile.row);
@@ -245,18 +245,17 @@ void Field::tick()
         wallnut->tick();
 }
 
-// void Field::handle_intersections()
-// {
-// for (int i = 0; i < shots.size(); i++)
-// for (int j = 0; j < shots[i].size(); j++)
-// {
-// shots[i][j]->handle_intersection(zombies[i]);
-// if (shots[i][j]->is_popped())
-// {
-// cout << "HERER";
-// shots[i].erase(shots[i].begin() + j);
-// j--;
-// }
-// }
-// cout << "i , j , k : " << i << j << k;
-// }
+void Field::handle_intersections()
+{
+    for (int i = 0; i < shots.size(); i++)
+        for (int j = 0; j < shots[i].size(); j++)
+        {
+            shots[i][j]->handle_intersection(zombies[i]);
+            if (shots[i][j]->is_popped())
+            {
+                delete shots[i][j];
+                shots[i].erase(shots[i].begin() + j);
+                j--;
+            }
+        }
+}

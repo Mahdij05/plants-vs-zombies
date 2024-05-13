@@ -35,9 +35,12 @@ void Shot::handle_intersection(vector<Zombie *> &same_row_zombies)
         {
             hit(same_row_zombies[i]);
             same_row_zombies[i]->get_hit(damage);
-            // if (same_row_zombies[i]->is_dead)
-            // same_row_zombies.erase(same_row_zombies.begin() + i);
-            // return;
+            if (same_row_zombies[i]->is_dead)
+            {
+                delete same_row_zombies[i];
+                same_row_zombies.erase(same_row_zombies.begin() + i);
+            }
+            return;
         }
 }
 
