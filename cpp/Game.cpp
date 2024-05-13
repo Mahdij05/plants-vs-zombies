@@ -122,6 +122,8 @@ void Game::handle_mouse_press(Event the_event)
         }
         else if (seed_slots.contains(mouse_position))
             seed_slots.handle_mouse_press(mouse_position);
+        else
+        handle_suns_press(mouse_position);
         break;
     }
 }
