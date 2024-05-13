@@ -14,6 +14,8 @@ Game::Game(int width, int height)
     sun_supply = 0;
     sun_collected_buffer.loadFromFile(AUDIO_PATH + "sun_collected.ogg");
     sun_collected_sound.setBuffer(sun_collected_buffer);
+    in_game_music.openFromFile(AUDIO_PATH + "in_game_music.wav");
+    in_game_music.setLoop(true);
 }
 
 void Game::run()
@@ -112,7 +114,10 @@ void Game::handle_mouse_press(Event the_event)
     {
     case MAIN_MENU:
         if (start_button.contains(mouse_position))
+        {
             state = IN_GAME;
+            in_game_music.play();
+        }
         break;
 
     case IN_GAME:

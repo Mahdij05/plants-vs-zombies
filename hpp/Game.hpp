@@ -50,6 +50,7 @@ private:
     vector<Sun *> suns;
     SoundBuffer sun_collected_buffer;
     Sound sun_collected_sound;
+    Music in_game_music;
     int sun_supply;
     void read_settings();
     void tick();
