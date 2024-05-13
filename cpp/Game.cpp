@@ -11,7 +11,6 @@ Game::Game(int width, int height)
     main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
     main_menu_sprite.setTexture(main_menu_texture);
     read_settings();
-    sun_supply=0;
 }
 
 void Game::run()
@@ -206,7 +205,7 @@ void Game::handle_suns_press(Vector2i mouse_position)
         if (suns[i]->contains(mouse_position))
         {
             suns[i]->reverse_speed();
-            sun_supply += SUN_PRICE;
+            seed_slots.gain_sun();
         }
     }
 }

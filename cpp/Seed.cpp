@@ -57,12 +57,13 @@ SeedSlots::SeedSlots()
     background_sprite.setTexture(background_texture);
     background_sprite.setPosition(SEED_SLOTS_POS);
     passed_time = 0;
+    sun_supply = 50;
     sun_supply_font.loadFromFile(FONTS_PATH + "hisfont.ttf");
     sun_supply_text.setFont(sun_supply_font);
     sun_supply_text.setCharacterSize(20);
     sun_supply_text.setFillColor(sf ::Color ::Black);
-    sun_supply_text.setPosition(45, 90);
-    sun_supply_text.setString("25");
+    sun_supply_text.setPosition(SUN_BOX_POS.x, SUN_BOX_POS.y);
+    sun_supply_text.setString(to_string(sun_supply));
     sun_supply_text.setStyle(Text::Bold);
 }
 
@@ -123,4 +124,10 @@ Seed *SeedSlots::find_seed_by_name(string seed_name)
 void SeedSlots::tick()
 {
     passed_time++;
+}
+
+void SeedSlots::gain_sun()
+{
+    sun_supply += SUN_PRICE;
+    sun_supply_text.setString(to_string(sun_supply));
 }

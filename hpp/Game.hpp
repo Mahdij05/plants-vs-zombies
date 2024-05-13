@@ -48,7 +48,6 @@ private:
     Clock clock;
     Clock sun_clock;
     vector<Sun *> suns;
-    int sun_supply;
     void read_settings();
     void tick();
     void update();

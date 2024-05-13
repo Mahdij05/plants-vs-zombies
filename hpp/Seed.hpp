@@ -33,10 +33,12 @@ public:
     Seed *find_seed_by_name(string seed_name);
     string get_selected_seed_name();
     void tick();
+    void gain_sun();
 
 private:
     bool seed_selected;
     int passed_time;
+    int sun_supply;
     string selected_seed_name;
     Seed seeds[NUM_OF_PLANTS_TYPE];
     Texture background_texture;
