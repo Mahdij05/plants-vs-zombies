@@ -10,7 +10,9 @@ Seed::Seed(string _name, Vector2f position, int _cost)
     price_font.loadFromFile("files/font/hisfont.ttf");
     price_text.setFont(price_font);
     price_text.setString(to_string(cost));
-    price_text.setPosition(sprite.getPosition());
+    price_text.setPosition(sprite.getPosition().x + SLOTS_SHIFT.x,sprite.getPosition().y + SLOTS_SHIFT.y);
+    price_text.setFillColor(Color :: Black);
+    price_text.setCharacterSize(15);
 }
 
 Sprite Seed::get_sprite()
