@@ -116,19 +116,21 @@ void Game::handle_mouse_press(Event the_event)
         {
             state = IN_GAME;
             in_game_music.play();
-        }
+        };
         break;
 
     case IN_GAME:
+        handle_suns_press(mouse_position);
         if (field.contains(mouse_position))
         {
-            field.plant(seed_slots.get_selected_seed_name(), mouse_position);
-            handle_suns_press(mouse_position);
+            if (seed_slots.has_sun_supply())
+            {
+                seed_slots.pay();
+                field.plant(seed_slots.get_selected_seed_name(), mouse_position);
+            }
         }
         else if (seed_slots.contains(mouse_position))
             seed_slots.handle_mouse_press(mouse_position);
-        else
-        handle_suns_press(mouse_position);
         break;
     }
 }

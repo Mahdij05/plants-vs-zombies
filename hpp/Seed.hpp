@@ -13,6 +13,7 @@ public:
     bool contains(Vector2i mouse_position);
     void select();
     void deselect();
+    int get_cost();
 
 private:
     Texture texture;
@@ -34,6 +35,8 @@ public:
     string get_selected_seed_name();
     void tick();
     void gain_sun();
+    bool has_sun_supply();
+    void pay();
 
 private:
     bool seed_selected;
@@ -45,7 +48,6 @@ private:
     Sprite background_sprite;
     Font sun_supply_font;
     Text sun_supply_text;
-
 };
 
 #endif

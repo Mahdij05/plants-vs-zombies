@@ -10,8 +10,8 @@ Seed::Seed(string _name, Vector2f position, int _cost)
     price_font.loadFromFile("files/font/hisfont.ttf");
     price_text.setFont(price_font);
     price_text.setString(to_string(cost));
-    price_text.setPosition(sprite.getPosition().x + SLOTS_SHIFT.x,sprite.getPosition().y + SLOTS_SHIFT.y);
-    price_text.setFillColor(Color :: Black);
+    price_text.setPosition(sprite.getPosition().x + SLOTS_SHIFT.x, sprite.getPosition().y + SLOTS_SHIFT.y);
+    price_text.setFillColor(Color ::Black);
     price_text.setCharacterSize(15);
 }
 
@@ -45,6 +45,11 @@ void Seed::select()
 void Seed::deselect()
 {
     texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed.png");
+}
+
+int Seed ::get_cost()
+{
+    return cost;
 }
 
 SeedSlots::SeedSlots()
@@ -131,5 +136,27 @@ void SeedSlots::tick()
 void SeedSlots::gain_sun()
 {
     sun_supply += SUN_PRICE;
+    sun_supply_text.setString(to_string(sun_supply));
+}
+
+bool SeedSlots::has_sun_supply()
+{
+    Seed *seed = find_seed_by_name(selected_seed_name);
+    if (seed != NULL)
+    {
+        int cost = seed->get_cost();
+        if (cost <= sun_supply)
+            return true;
+        else
+            return false;
+    }
+    else
+        return false;
+}
+
+void SeedSlots::pay()
+{
+    int cost = find_seed_by_name(selected_seed_name)->get_cost();
+    sun_supply -= cost;
     sun_supply_text.setString(to_string(sun_supply));
 }
