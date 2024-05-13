@@ -44,6 +44,7 @@ public:
 
 private:
     void handle_intersections();
+    void remove_plant(Tile &the_tile);
     vector<vector<Tile>> tiles;
     vector<AttackerPlant *> attacker_plants;
     vector<Plant *> wallnuts;

@@ -38,7 +38,17 @@ void Field::update()
     zombie_mover();
 
     for (AttackerPlant *attacker_plant : attacker_plants)
-        attacker_plant->update(shots);
+    {
+        if (attacker_plant->is_dead())
+            attacker_plants.erase(remove(attacker_plants.begin(), attacker_plants.end(), attacker_plant));
+        else
+            attacker_plant->update(shots);
+    }
+
+    for (vector<Tile> &row : tiles)
+        for (Tile &tile : row)
+            if (tile.is_occupied == true && tile.plant->is_dead())
+                remove_plant(tile);
 
     for (auto &row : shots)
         for (Shot *shot : row)
@@ -190,7 +200,7 @@ void Field::zombie_mover()
 {
     for (int i = 0; i < zombies.size(); i++)
         for (int j = 0; j < zombies[i].size(); j++)
-            zombies[i][j]->move();
+            zombies[i][j]->handle_intersection(tiles[i]);
 }
 
 void Field::plant_sunflower(Tile &tile)
@@ -205,7 +215,7 @@ void Field::plant_sunflower(Tile &tile)
 
 void Field::plant_peashooter(Tile &tile)
 {
-    Peashooter *new_peashooter = new Peashooter(5, 2, 3);
+    Peashooter *new_peashooter = new Peashooter(5, 2, 3, 1000);
     attacker_plants.push_back(new_peashooter);
     new_peashooter->set_position(tile.position);
     new_peashooter->set_row(tile.row);
@@ -215,7 +225,7 @@ void Field::plant_peashooter(Tile &tile)
 
 void Field::plant_snowpea(Tile &tile)
 {
-    Snowpea *new_snowpea = new Snowpea(5, 4, 3);
+    Snowpea *new_snowpea = new Snowpea(5, 4, 3, 1000);
     attacker_plants.push_back(new_snowpea);
     new_snowpea->set_position(tile.position);
     new_snowpea->set_row(tile.row);
@@ -258,4 +268,13 @@ void Field::handle_intersections()
                 j--;
             }
         }
+}
+
+void Field::remove_plant(Tile &the_tile)
+{
+    cout << the_tile.plant << endl;
+    cout << the_tile.plant->get_row() << endl;
+    delete the_tile.plant;
+    the_tile.is_occupied = false;
+    the_tile.plant = NULL;
 }

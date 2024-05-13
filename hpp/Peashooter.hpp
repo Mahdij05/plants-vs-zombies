@@ -9,7 +9,7 @@
 class Peashooter : public AttackerPlant
 {
 public:
-    Peashooter(int damage, int hit_rate, int speed);
+    Peashooter(int damage, int hit_rate, int speed, int hp);
     void shoot(vector<vector<Shot *>> &shots);
 
 private:
@@ -18,7 +18,7 @@ private:
 class Snowpea : public AttackerPlant
 {
 public:
-    Snowpea(int damage, int hit_rate, int speed);
+    Snowpea(int damage, int hit_rate, int speed, int hp);
     void shoot(vector<vector<Shot *>> &shots);
 
 private:

@@ -3,6 +3,9 @@
 #ifndef ZOMBIE_HPP
 #define ZOMBIE_HPP
 
+class Plant;
+struct Tile;
+
 class Zombie
 {
 public:
@@ -10,6 +13,8 @@ public:
     void draw(RenderWindow &window);
     void move();
     void get_hit(int shot_damage);
+    void handle_intersection(vector<Tile> &same_row_tiles);
+    void eat(Plant *the_plant);
     bool is_dead;
     FloatRect get_rect();
 

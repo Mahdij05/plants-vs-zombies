@@ -1,6 +1,6 @@
 #include "../hpp/Peashooter.hpp"
 
-Peashooter::Peashooter(int damage, int hit_rate, int speed) : AttackerPlant(damage, hit_rate, speed)
+Peashooter::Peashooter(int damage, int hit_rate, int speed, int hp) : AttackerPlant(damage, hit_rate, speed, hp)
 {
     texture.loadFromFile(PICS_PATH + "peashooter.png");
     sprite.setTexture(texture);
@@ -12,7 +12,7 @@ void Peashooter::shoot(vector<vector<Shot *>> &shots)
     shots[row].push_back(new Pea(damage, speed, shot_position));
 }
 
-Snowpea::Snowpea(int damage, int hit_rate, int speed) : AttackerPlant(damage, hit_rate, speed)
+Snowpea::Snowpea(int damage, int hit_rate, int speed, int hp) : AttackerPlant(damage, hit_rate, speed, hp)
 {
     texture.loadFromFile(PICS_PATH + "snowpea.png");
     sprite.setTexture(texture);
