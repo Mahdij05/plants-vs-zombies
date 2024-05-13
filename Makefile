@@ -1,7 +1,7 @@
 CXX = g++ -g -std=c++20
 
 FILES = build/PVZ.o build/Game.o build/Field.o build/Plant.o build/Sunflower.o build/Zombie.o build/Seed.o build/AttackerPlant.o build/Shot.o build/Peashooter.o build/Sun.o
-SFMLFLAGS = -lsfml-graphics -lsfml-window -lsfml-system
+SFMLFLAGS = -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 EXE = pvz.out
 INCLUDE_HPP = hpp/include.hpp
 

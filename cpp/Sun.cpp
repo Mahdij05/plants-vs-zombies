@@ -27,7 +27,7 @@ void Sun::draw(RenderWindow &window)
 
 bool Sun ::is_out()
 {
-    if (SEEDSLOTS_SUN_ICON.intersects(sprite.getGlobalBounds()))
+    if (SUN_LANDING_ZONE.intersects(sprite.getGlobalBounds()))
         return true;
     if (sprite.getPosition().y > BOTTOM_RIGHT_Y + SUN_SHIFT)
         return true;
@@ -45,8 +45,8 @@ bool Sun::contains(Vector2i mouse_position)
 
 void Sun::reverse_speed()
 {
-    speed_y *= -5;
-    Vector2f landing_zone = {SEEDSLOTS_SUN_ICON.left, SEEDSLOTS_SUN_ICON.top};
+    Vector2f landing_zone = {SUN_LANDING_ZONE.left, SUN_LANDING_ZONE.top};
     double speed_ratio = abs(sprite.getPosition().x - landing_zone.x) / abs(sprite.getPosition().y - landing_zone.y);
+    speed_y = COLLECTING_SUN_SPEED_RATIO * speed_y / (sqrt(speed_ratio * speed_ratio + 1));
     speed_x = speed_ratio * speed_y;
 }

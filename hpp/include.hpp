@@ -31,7 +31,7 @@ const Vector2f SEED_SLOTS_POS = {11, 2};
 const Vector2f PEASHOOTER_SHOT_OFFSET = {0, 0};
 const Vector2f SUN_BOX_POS = {40, 90};
 const Vector2f SLOTS_SHIFT = {6, 70};
-const FloatRect SEEDSLOTS_SUN_ICON(48, 36, 23, 23);
+const FloatRect SUN_LANDING_ZONE(13, 2, 46, 46);
 const float SUNFLOWER_SCALE = 0.07;
 const float BACKGROUND_SCALE = 1.4;
 const float TOP_LEFT_X = 257;
@@ -57,5 +57,6 @@ const int NORMAL = 0;
 const int GIANT = 1;
 const int SUN_SHIFT = 100;
 const int SUN_PRICE = 25;
+const int COLLECTING_SUN_SPEED_RATIO = -7;
 
 #endif
