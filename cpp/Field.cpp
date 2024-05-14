@@ -35,28 +35,53 @@ void Field::update()
     handle_intersections();
     update_zombies_count();
     zombie_spawner();
-    zombie_mover();
+    zombie_mover();    
 
     for (AttackerPlant *attacker_plant : attacker_plants)
     {
         if (attacker_plant->is_dead())
+        {
             attacker_plants.erase(remove(attacker_plants.begin(), attacker_plants.end(), attacker_plant));
+            delete attacker_plant;
+            Tile *plant_tile = plant_tile_finder(attacker_plant);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
         else
             attacker_plant->update(shots);
     }
 
-    for (vector<Tile> &row : tiles)
-        for (Tile &tile : row)
-            if (tile.is_occupied == true && tile.plant->is_dead())
-                remove_plant(tile);
+    for (Sunflower *sunflower : sunflowers)
+    {
+        if (sunflower->is_dead())
+        {
+            sunflowers.erase(remove(sunflowers.begin(), sunflowers.end(), sunflower));
+            delete sunflower;
+            Tile *plant_tile = plant_tile_finder(sunflower);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
+        // else
+        // sunflower->update();
+    }
+
+    for (Plant *wallnut : wallnuts)
+    {
+        if (wallnut->is_dead())
+        {
+            wallnuts.erase(remove(wallnuts.begin(), wallnuts.end(), wallnut));
+            delete wallnut;
+            Tile *plant_tile = plant_tile_finder(wallnut);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
+        // else
+        // wallnut->update();
+    }
 
     for (auto &row : shots)
         for (Shot *shot : row)
             shot->move();
-    // for (Sunflower *sunflower : sunflowers)
-    // sunflower->update();
-    // for (Plant *wallnut : wallnuts)
-    // wallnut->update();
 }
 
 void Field::tiles_init()
@@ -220,7 +245,7 @@ void Field::plant_peashooter(Tile &tile)
     new_peashooter->set_position(tile.position);
     new_peashooter->set_row(tile.row);
     tile.is_occupied = true;
-    tile.plant = new_peashooter;
+    tile.plant = dynamic_cast<Plant *>(new_peashooter);
 }
 
 void Field::plant_snowpea(Tile &tile)
@@ -270,11 +295,11 @@ void Field::handle_intersections()
         }
 }
 
-void Field::remove_plant(Tile &the_tile)
+Tile *Field::plant_tile_finder(Plant *the_plant)
 {
-    cout << the_tile.plant << endl;
-    cout << the_tile.plant->get_row() << endl;
-    delete the_tile.plant;
-    the_tile.is_occupied = false;
-    the_tile.plant = NULL;
+    for (vector<Tile> &row : tiles)
+        for (Tile &tile : row)
+            if (tile.plant == the_plant)
+                return &tile;
+    return NULL;
 }
