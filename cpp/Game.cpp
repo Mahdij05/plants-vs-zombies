@@ -25,9 +25,9 @@ Game::Game(int width, int height)
     crazy_dave_sound.setBuffer(crazy_dave_buffer);
     victory_buffer.loadFromFile(AUDIO_PATH + "victory.ogg");
     victory_sound.setBuffer(victory_buffer);
-    
-    in_game_music.openFromFile(AUDIO_PATH + "in_game_music.wav");
-    main_menu_music.openFromFile(AUDIO_PATH + "mainmenu_music.wav");
+
+    in_game_music.openFromFile(AUDIO_PATH + "in_game_music.ogg");
+    main_menu_music.openFromFile(AUDIO_PATH + "mainmenu_music.ogg");
     main_menu_music.setLoop(true);
     in_game_music.setLoop(true);
 }

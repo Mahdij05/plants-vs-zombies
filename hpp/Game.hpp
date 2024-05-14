@@ -61,8 +61,6 @@ private:
     Sound crazy_dave_sound;
     SoundBuffer nooo_buffer;
     Sound nooo_sound;
-    SoundBuffer defeat_buffer;
-    Sound nooo_sound;
     Music in_game_music;
     Music main_menu_music;
     void read_settings();
