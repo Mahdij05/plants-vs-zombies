@@ -11,7 +11,6 @@ wallnut 5 100 10 5 7 50
 melonpult 30 40 10 5 7 300
 ATTACKS:
 total-time wave-interval zombies-starting-count zombies-increase-rate
-100 10 1 1
-SUN:
+
 vertical-speed interval
 1 10
