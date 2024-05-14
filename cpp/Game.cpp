@@ -130,10 +130,10 @@ void Game::handle_mouse_press(Event the_event)
         handle_suns_press(mouse_position);
         if (field.contains(mouse_position))
         {
-            if (seed_slots.has_sun_supply() && !seed_slots.is_down(window))
+            if (seed_slots.has_sun_supply() && !seed_slots.is_down())
             {
                 seed_slots.pay();
-                seed_slots.cool(window);
+                seed_slots.cool();
                 field.plant(seed_slots.get_selected_seed_name(), mouse_position);
             }
         }
