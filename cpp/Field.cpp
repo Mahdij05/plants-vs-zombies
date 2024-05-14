@@ -73,7 +73,7 @@ void Field::update()
             plant_tile->plant = NULL;
             plant_tile->is_occupied = false;
         }
-        else
+        else if (is_zombie_towards(attacker_plant))
             attacker_plant->update(shots);
     }
 
@@ -305,6 +305,9 @@ void Field::tick()
         sunflower->tick();
     for (Plant *wallnut : wallnuts)
         wallnut->tick();
+    for (auto &row : zombies)
+        for (Zombie *zombie : row)
+            zombie->tick();
 }
 
 void Field::handle_intersections()
@@ -329,6 +332,15 @@ Tile *Field::plant_tile_finder(Plant *the_plant)
             if (tile.plant == the_plant)
                 return &tile;
     return NULL;
+}
+
+bool Field::is_zombie_towards(AttackerPlant *the_plant)
+{
+    for (Zombie *zombie : zombies[the_plant->get_row()])
+        if (zombie->get_rect().left >= (the_plant->get_rect().left + the_plant->get_rect().width))
+            return true;
+    the_plant->reload_shots();
+    return false;
 }
 
 void Field ::set_settings(Settings &_settings)

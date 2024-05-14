@@ -12,6 +12,7 @@ public:
     Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, string image_path);
     void draw(RenderWindow &window);
     void move();
+    void tick();
     void get_hit(int shot_damage);
     void handle_intersection(vector<Tile> &same_row_tiles);
     void eat(Plant *the_plant);
@@ -23,7 +24,11 @@ private:
     int health;
     int hit_rate;
     int speed;
+    bool is_mouth_empty;
+    int passed_time;
     Texture texture;
     Sprite sprite;
+    SoundBuffer eating_buffer;
+    Sound eating_sound;
 };
 #endif
