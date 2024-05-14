@@ -61,7 +61,10 @@ private:
     Sound victory_sound;
     SoundBuffer crazy_dave_buffer;
     Sound crazy_dave_sound;
+    SoundBuffer nooo_buffer;
+    Sound nooo_sound;
     Music in_game_music;
+    Music main_menu_music;
     void read_settings();
     void tick();
     void update();
