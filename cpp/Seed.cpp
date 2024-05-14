@@ -85,7 +85,7 @@ SeedSlots::SeedSlots()
     background_sprite.setTexture(background_texture);
     background_sprite.setPosition(SEED_SLOTS_POS);
     passed_time = 0;
-    sun_supply = 50;
+    sun_supply = 5000;
     sun_supply_font.loadFromFile(FONTS_PATH + "hisfont.ttf");
     sun_supply_text.setFont(sun_supply_font);
     sun_supply_text.setCharacterSize(20);

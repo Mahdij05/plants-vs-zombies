@@ -35,7 +35,7 @@ void Field::update()
     handle_intersections();
     update_zombies_count();
     zombie_spawner();
-    zombie_mover();    
+    zombie_mover();
 
     for (AttackerPlant *attacker_plant : attacker_plants)
     {
@@ -47,7 +47,7 @@ void Field::update()
             plant_tile->plant = NULL;
             plant_tile->is_occupied = false;
         }
-        else
+        else if (is_zombie_towards(attacker_plant))
             attacker_plant->update(shots);
     }
 
@@ -302,4 +302,13 @@ Tile *Field::plant_tile_finder(Plant *the_plant)
             if (tile.plant == the_plant)
                 return &tile;
     return NULL;
+}
+
+bool Field::is_zombie_towards(AttackerPlant *the_plant)
+{
+    for (Zombie *zombie : zombies[the_plant->get_row()])
+        if (zombie->get_rect().left >= (the_plant->get_rect().left + the_plant->get_rect().width))
+            return true;
+    the_plant->reload_shots();
+    return false;
 }

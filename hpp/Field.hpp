@@ -44,6 +44,7 @@ public:
 
 private:
     void handle_intersections();
+    bool is_zombie_towards(AttackerPlant *the_plant);
     Tile *plant_tile_finder(Plant *the_plant);
     vector<vector<Tile>> tiles;
     vector<AttackerPlant *> attacker_plants;
