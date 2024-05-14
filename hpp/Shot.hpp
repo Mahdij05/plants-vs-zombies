@@ -32,7 +32,7 @@ class SnowpeaShot : public Shot
 {
 public:
     SnowpeaShot(int damage, int speed, Vector2f starting_position);
-    void hit();
+    void hit(Zombie *the_zombie);
 
 private:
     int freeze_duration;

@@ -59,7 +59,8 @@ void Field::draw_background(RenderWindow &window)
 void Field::update()
 {
     handle_intersections();
-    update_zombies_count();
+    if (passed_time <= attack_time)
+        update_zombies_count();
     zombie_spawner();
     zombie_mover();
 
@@ -256,9 +257,17 @@ void Field::zombie_spawner()
 
 void Field::zombie_mover()
 {
+    all_zombies_dead = true;
+    zombies_passed_the_yard = false;
     for (int i = 0; i < zombies.size(); i++)
         for (int j = 0; j < zombies[i].size(); j++)
+        {
+            if (zombies[i][j]->is_dead == false)
+                all_zombies_dead = false;
             zombies[i][j]->handle_intersection(tiles[i]);
+            if (zombies[i][j]->is_passed_the_yard())
+                zombies_passed_the_yard = true;
+        }
 }
 
 void Field::plant_sunflower(Tile &tile)
@@ -357,6 +366,16 @@ void Field ::set_settings(Settings &_settings)
     zombies_count = settings.zombies_starting_count;
     zombies_increase_rate = settings.zombies_increase_rate;
     zombies_update_time = wave_interval;
+}
+
+bool Field::are_all_zombies_dead()
+{
+    return (all_zombies_dead && passed_time > attack_time);
+}
+
+bool Field::are_zombies_passed_the_yard()
+{
+    return zombies_passed_the_yard;
 }
 
 vector<Sun*> Field:: get_produced_suns()

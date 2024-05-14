@@ -25,7 +25,7 @@ enum State
     EXIT
 };
 
-//void print_settings(Settings settings);
+// void print_settings(Settings settings);
 
 class Game
 {
@@ -44,6 +44,10 @@ private:
     vector<int> zombies_per_row;
     Texture main_menu_texture;
     Sprite main_menu_sprite;
+    Texture crazy_dave_texture;
+    Sprite crazy_dave_sprite;
+    Texture crazy_dave_quote_texture;
+    Sprite crazy_dave_quote_sprite;
     IntRect start_button;
     SeedSlots seed_slots;
     Clock clock;
@@ -51,6 +55,10 @@ private:
     vector<Sun *> suns;
     SoundBuffer sun_collected_buffer;
     Sound sun_collected_sound;
+    SoundBuffer victory_buffer;
+    Sound victory_sound;
+    SoundBuffer crazy_dave_buffer;
+    Sound crazy_dave_sound;
     Music in_game_music;
     void read_settings();
     void tick();

@@ -28,9 +28,11 @@ const Vector2f SNOWPEA_SEED_POS = {28, 322};
 const Vector2f WALLNUT_SEED_POS = {28, 416};
 const Vector2f MELONPULT_SEED_POS = {28, 511};
 const Vector2f SEED_SLOTS_POS = {11, 2};
-const Vector2f PEASHOOTER_SHOT_OFFSET = {0, 0};
+const Vector2f PEASHOOTER_SHOT_OFFSET = {62, 4};
 const Vector2f SUN_BOX_POS = {40, 90};
 const Vector2f SLOTS_SHIFT = {6, 70};
+const Vector2f CRAZY_DAVE_POS = {4, 36};
+const Vector2f CRAZY_DAVE_QOUTE_POS = {237, 50};
 const FloatRect SUN_LANDING_ZONE(13, 2, 46, 46);
 const float SUNFLOWER_SCALE = 0.07;
 const float BACKGROUND_SCALE = 1.4;
@@ -38,6 +40,7 @@ const float TOP_LEFT_X = 257;
 const float TOP_LEFT_Y = 66;
 const float BOTTOM_RIGHT_X = 991;
 const float BOTTOM_RIGHT_Y = 561;
+const float ZOMBIE_FROZEN_SPEED_RATIO = 0.5;
 const int TILE_PER_COL = 5;
 const int TILE_PER_ROW = 9;
 const float TILE_WIDTH = (BOTTOM_RIGHT_X - TOP_LEFT_X) / (float)TILE_PER_ROW;
@@ -59,5 +62,7 @@ const int SUN_SHIFT = 100;
 const int SUN_PRICE = 25;
 const int COLLECTING_SUN_SPEED_RATIO = -7;
 const int SUN_SPEED = 1;
+const int FROZEN_PEA_IMPACT_DURATION = 3;
+const int NOT_FROZEN = -1;
 
 #endif

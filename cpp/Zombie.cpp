@@ -13,6 +13,7 @@ Zombie ::Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, st
     sprite.setTexture(texture);
     is_dead = false;
     passed_time = hit_rate;
+    frozen_time = NOT_FROZEN;
     eating_buffer.loadFromFile(AUDIO_PATH + "eating_sound.ogg");
     eating_sound.setBuffer(eating_buffer);
 }
@@ -40,6 +41,8 @@ FloatRect Zombie::get_rect()
 
 void Zombie::handle_intersection(vector<Tile> &same_row_tiles)
 {
+    if (frozen_time == 0)
+        unfreeze();
     bool is_reached_a_plant = false;
     for (Tile &tile : same_row_tiles)
     {
@@ -66,6 +69,7 @@ void Zombie::eat(Plant *the_plant)
     {
         the_plant->get_eaten(damage);
         is_mouth_empty = false;
+        passed_time = 0;
         eating_sound.play();
     }
 }
@@ -73,4 +77,22 @@ void Zombie::eat(Plant *the_plant)
 void Zombie::tick()
 {
     passed_time++;
+    frozen_time--;
+}
+
+void Zombie::freeze()
+{
+    speed *= ZOMBIE_FROZEN_SPEED_RATIO;
+    frozen_time = FROZEN_PEA_IMPACT_DURATION;
+}
+
+void Zombie::unfreeze()
+{
+    speed /= ZOMBIE_FROZEN_SPEED_RATIO;
+    frozen_time = NOT_FROZEN;
+}
+
+bool Zombie::is_passed_the_yard()
+{
+    return (get_rect().left + get_rect().width < TOP_LEFT_X);
 }
