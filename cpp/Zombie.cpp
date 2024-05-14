@@ -69,6 +69,7 @@ void Zombie::eat(Plant *the_plant)
     {
         the_plant->get_eaten(damage);
         is_mouth_empty = false;
+        passed_time = 0;
         eating_sound.play();
     }
 }
