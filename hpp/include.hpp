@@ -38,6 +38,7 @@ const float TOP_LEFT_X = 257;
 const float TOP_LEFT_Y = 66;
 const float BOTTOM_RIGHT_X = 991;
 const float BOTTOM_RIGHT_Y = 561;
+const float ZOMBIE_FROZEN_SPEED_RATIO = 0.5;
 const int TILE_PER_COL = 5;
 const int TILE_PER_ROW = 9;
 const float TILE_WIDTH = (BOTTOM_RIGHT_X - TOP_LEFT_X) / (float)TILE_PER_ROW;
@@ -58,5 +59,7 @@ const int GIANT = 1;
 const int SUN_SHIFT = 100;
 const int SUN_PRICE = 25;
 const int COLLECTING_SUN_SPEED_RATIO = -7;
+const int FROZEN_PEA_IMPACT_DURATION = 3;
+const int NOT_FROZEN = -1;
 
 #endif

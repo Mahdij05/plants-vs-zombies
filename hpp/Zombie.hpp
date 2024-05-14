@@ -16,6 +16,8 @@ public:
     void get_hit(int shot_damage);
     void handle_intersection(vector<Tile> &same_row_tiles);
     void eat(Plant *the_plant);
+    void freeze();
+    void unfreeze();
     bool is_dead;
     FloatRect get_rect();
 
@@ -23,9 +25,10 @@ private:
     int damage;
     int health;
     int hit_rate;
-    int speed;
+    float speed;
     bool is_mouth_empty;
     int passed_time;
+    int frozen_time;
     Texture texture;
     Sprite sprite;
     SoundBuffer eating_buffer;

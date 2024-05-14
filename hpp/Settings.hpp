@@ -18,7 +18,7 @@ typedef struct ZombieSettings
     int damage;
     int hp;
     int hit_rate;
-    int speed;
+    float speed;
 } ZombieSettings;
 
 typedef struct Settings

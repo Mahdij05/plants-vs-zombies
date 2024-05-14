@@ -58,6 +58,12 @@ SnowpeaShot::SnowpeaShot(int damage, int speed, Vector2f starting_position) : Sh
     sprite.setPosition(starting_position);
 }
 
+void SnowpeaShot::hit(Zombie *the_zombie)
+{
+    Shot::hit(the_zombie);
+    the_zombie->freeze();
+}
+
 void Melon::move()
 {
 }

@@ -94,7 +94,7 @@ SeedSlots::SeedSlots()
     background_sprite.setTexture(background_texture);
     background_sprite.setPosition(SEED_SLOTS_POS);
     passed_time = 0;
-    sun_supply = 50;
+    sun_supply = 1000;
 }
 
 void SeedSlots::draw(RenderWindow &window)
