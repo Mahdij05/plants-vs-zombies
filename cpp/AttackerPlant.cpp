@@ -11,7 +11,6 @@ AttackerPlant::AttackerPlant(int _damage, int _hit_rate, int _speed, int hp) : P
 
 void AttackerPlant::update(vector<vector<Shot *>> &shots)
 {
-    cout << passed_time << endl;
     if ((passed_time % hit_rate == 0 && passed_time != 0) || is_shot_loaded)
     {
         shoot(shots);

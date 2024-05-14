@@ -29,7 +29,6 @@ class Game
 {
 public:
     Game(int _width, int _height);
-    //~Game();
     void run();
     RenderWindow window;
 
@@ -62,6 +61,8 @@ private:
     Sound defeat_sound;
     Music in_game_music;
     Music main_menu_music;
+    void load_sprites();
+    void load_sounds();
     void read_settings();
     void tick();
     void update();

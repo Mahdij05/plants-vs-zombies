@@ -13,6 +13,7 @@ public:
     void draw(RenderWindow &window);
     void handle_intersection(vector<Zombie *> &same_row_zombies);
     bool is_popped();
+    bool is_out();
 
 protected:
     Sprite sprite;
