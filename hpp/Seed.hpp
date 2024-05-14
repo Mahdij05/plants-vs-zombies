@@ -6,7 +6,7 @@
 class Seed
 {
 public:
-    Seed(string image_name, Vector2f position, int _cost);
+    Seed(string image_name, Vector2f position, int _cost, int _cool_down);
     void draw(RenderWindow &window);
     Sprite get_sprite();
     string get_name();
@@ -14,6 +14,9 @@ public:
     void select();
     void deselect();
     int get_cost();
+    void cool(int time);
+    bool is_cooled_down();
+    void cool_down_check(int time);
 
 private:
     Texture texture;
@@ -22,6 +25,9 @@ private:
     Text price_text;
     string name;
     int cost;
+    int cool_down;
+    bool is_down;
+    int cool_down_start;
 };
 
 class SeedSlots
@@ -37,6 +43,8 @@ public:
     void gain_sun();
     bool has_sun_supply();
     void pay();
+    void cool();
+    bool is_down();
 
 private:
     bool seed_selected;
