@@ -37,6 +37,7 @@ public:
     vector<Sun *> get_produced_suns();
     void delete_out_suns();
     void occupy();
+    void delete_all();
 
 private:
     void plant_sunflower(Tile &tile);
