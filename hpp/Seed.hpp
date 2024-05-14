@@ -17,7 +17,7 @@ public:
     int get_cost();
     void cool(int time);
     bool is_cooled_down();
-    void cool_down_check(int time,RenderWindow &window);
+    void cool_down_check(int time);
     void set_cool_down(int _cool_down);
     void set_cost(int _cost);
     void set_texts();
@@ -47,8 +47,8 @@ public:
     void gain_sun();
     bool has_sun_supply();
     void pay();
-    void cool(RenderWindow &window);
-    bool is_down(RenderWindow &window);
+    void cool();
+    bool is_down();
     void set_settings(Settings &_settings);
     void set_texts();
 

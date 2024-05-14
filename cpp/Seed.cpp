@@ -58,7 +58,6 @@ void Seed ::cool(int time)
 {
     is_down = true;
     cool_down_start = time;
-    price_text.setFillColor(Color :: Red);
 }
 
 bool Seed::is_cooled_down()
@@ -66,13 +65,11 @@ bool Seed::is_cooled_down()
     return is_down;
 }
 
-void Seed::cool_down_check(int time,RenderWindow &window)
+void Seed::cool_down_check(int time)
 {
     if (cool_down <= time - cool_down_start)
     {
         is_down = false;
-        price_text.setFillColor(Color :: Black);
-        draw(window);
     }
 }
 
@@ -187,22 +184,21 @@ void SeedSlots::pay()
     sun_supply_text.setString(to_string(sun_supply));
 }
 
-void SeedSlots ::cool(RenderWindow &window)
+void SeedSlots ::cool()
 {
     Seed *seed = find_seed_by_name(selected_seed_name);
     seed->cool(passed_time);
-    seed->draw(window);
 
 }
 
-bool SeedSlots::is_down(RenderWindow &window)
+bool SeedSlots::is_down()
 {
     Seed *seed = find_seed_by_name(selected_seed_name);
     if (seed != NULL)
     {
         if (seed->is_cooled_down())
         {
-            seed->cool_down_check(passed_time,window);
+            seed->cool_down_check(passed_time);
         }
         return seed->is_cooled_down();
     }
