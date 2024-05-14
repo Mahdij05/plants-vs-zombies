@@ -1,6 +1,6 @@
 #include "../hpp/AttackerPlant.hpp"
 
-AttackerPlant::AttackerPlant(int _damage, int _hit_rate, int _speed, int hp) : Plant(hp, cooldown_time)
+AttackerPlant::AttackerPlant(int _damage, int _hit_rate, int _speed, int hp) : Plant(hp)
 {
     damage = _damage;
     hit_rate = _hit_rate;

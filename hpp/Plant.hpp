@@ -6,7 +6,7 @@
 class Plant
 {
 public:
-    Plant(int _hp, int _cooldown);
+    Plant(int _hp);
     void draw(RenderWindow &window);
     void set_position(Vector2f pos);
     void become_wallnut();
@@ -25,7 +25,6 @@ protected:
     int row;
     int hp;
     int passed_time;
-    int cooldown_time;
     float scale;
 };
 

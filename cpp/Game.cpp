@@ -4,19 +4,52 @@ class Field;
 class Sunflower;
 
 Game::Game(int width, int height)
-    : field(), sunflower(0, 0, 0), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 1, "Zombie.png"), zombies_per_row(5)
+    : field(), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 1, "Zombie.png"), zombies_per_row(5)
 {
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
     main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
     main_menu_sprite.setTexture(main_menu_texture);
     read_settings();
+    field.set_settings(settings);
+    seed_slots.set_settings(settings);
     sun_collected_buffer.loadFromFile(AUDIO_PATH + "sun_collected.ogg");
     sun_collected_sound.setBuffer(sun_collected_buffer);
     in_game_music.openFromFile(AUDIO_PATH + "in_game_music.wav");
     in_game_music.setLoop(true);
 }
 
+
+// void print_settings(Settings settings)
+// {
+//     std::cout << "Zombie Settings:\n";
+//     for (int i = 0; i < NUM_OF_ZOMBIES_TYPE; i++)
+//     {
+//         std::cout << "Zombie Type " << i + 1 << " - Damage: " << settings.zombie_settings[i].damage
+//                   << ", HP: " << settings.zombie_settings[i].hp
+//                   << ", Hit Rate: " << settings.zombie_settings[i].hit_rate
+//                   << ", Speed: " << settings.zombie_settings[i].speed << std::endl;
+//     }
+
+//     std::cout << "\nPlant Settings:\n";
+//     for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
+//     {
+//         std::cout << "Plant Type " << i + 1 << " - Damage: " << settings.plant_settings[i].damage
+//                   << ", HP: " << settings.plant_settings[i].hp
+//                   << ", Cool Down: " << settings.plant_settings[i].cool_down
+//                   << ", Hit Rate: " << settings.plant_settings[i].hit_rate
+//                   << ", Speed: " << settings.plant_settings[i].speed
+//                   << ", Price: " << settings.plant_settings[i].price << std::endl;
+//     }
+
+//     std::cout << "\nOther Settings:\n";
+//     std::cout << "Attack Total Time: " << settings.attack_time << std::endl;
+//     std::cout << "Attack Period Time: " << settings.attack_wave_interval << std::endl;
+//     std::cout << "Zombies Starting Count: " << settings.zombies_starting_count << std::endl;
+//     std::cout << "Zombies Increase Rate: " << settings.zombies_increase_rate << std::endl;
+//     std::cout << "Sun Speed: " << settings.sun_speed << std::endl;
+//     std::cout << "Sun Interval: " << settings.sun_interval << std::endl;
+// }
 void Game::run()
 {
     while (window.isOpen() && state != EXIT)

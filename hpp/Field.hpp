@@ -4,6 +4,7 @@
 #include "Peashooter.hpp"
 #include "Zombie.hpp"
 #include "Plant.hpp"
+#include "Settings.hpp"
 
 #ifndef FIELD_HPP
 #define FIELD_HPP
@@ -17,6 +18,8 @@ typedef struct Tile
     IntRect rect;
     Plant *plant;
 } Tile;
+
+void print_settings(Settings settings);
 
 class Field
 {
@@ -41,6 +44,7 @@ public:
     void zombie_mover();
     void zombies_draw();
     void tick();
+    void set_settings(Settings &_settings);
 
 private:
     void handle_intersections();
@@ -62,6 +66,7 @@ private:
     Clock zombie_clock;
     Clock zombie_clock_2;
     float zombies_update_time;
+    Settings settings;
 };
 
 #endif

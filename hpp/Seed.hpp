@@ -1,4 +1,5 @@
 #include "include.hpp"
+#include "Settings.hpp"
 
 #ifndef SEED_HPP
 #define SEED_HPP
@@ -17,6 +18,9 @@ public:
     void cool(int time);
     bool is_cooled_down();
     void cool_down_check(int time);
+    void set_cool_down(int _cool_down);
+    void set_cost(int _cost);
+    void set_texts();
 
 private:
     Texture texture;
@@ -45,6 +49,8 @@ public:
     void pay();
     void cool();
     bool is_down();
+    void set_settings(Settings &_settings);
+    void set_texts();
 
 private:
     bool seed_selected;
@@ -56,6 +62,7 @@ private:
     Sprite background_sprite;
     Font sun_supply_font;
     Text sun_supply_text;
+    Settings settings;
 };
 
 #endif

@@ -6,11 +6,37 @@ Field::Field()
     bg_texture.loadFromFile(PICS_PATH + "background.png");
     bg_sprite.setTexture(bg_texture);
     tiles_init();
-    attack_time = 100;
-    wave_interval = 10;
-    zombies_count = 1;
-    zombies_increase_rate = 1;
-    zombies_update_time = wave_interval;
+}
+
+void print_settings(Settings settings)
+{
+    std::cout << "Zombie Settings:\n";
+    for (int i = 0; i < NUM_OF_ZOMBIES_TYPE; i++)
+    {
+        std::cout << "Zombie Type " << i + 1 << " - Damage: " << settings.zombie_settings[i].damage
+                  << ", HP: " << settings.zombie_settings[i].hp
+                  << ", Hit Rate: " << settings.zombie_settings[i].hit_rate
+                  << ", Speed: " << settings.zombie_settings[i].speed << std::endl;
+    }
+
+    std::cout << "\nPlant Settings:\n";
+    for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
+    {
+        std::cout << "Plant Type " << i + 1 << " - Damage: " << settings.plant_settings[i].damage
+                  << ", HP: " << settings.plant_settings[i].hp
+                  << ", Cool Down: " << settings.plant_settings[i].cool_down
+                  << ", Hit Rate: " << settings.plant_settings[i].hit_rate
+                  << ", Speed: " << settings.plant_settings[i].speed
+                  << ", Price: " << settings.plant_settings[i].price << std::endl;
+    }
+
+    std::cout << "\nOther Settings:\n";
+    std::cout << "Attack Total Time: " << settings.attack_time << std::endl;
+    std::cout << "Attack Period Time: " << settings.attack_wave_interval << std::endl;
+    std::cout << "Zombies Starting Count: " << settings.zombies_starting_count << std::endl;
+    std::cout << "Zombies Increase Rate: " << settings.zombies_increase_rate << std::endl;
+    std::cout << "Sun Speed: " << settings.sun_speed << std::endl;
+    std::cout << "Sun Interval: " << settings.sun_interval << std::endl;
 }
 
 void Field::draw_background(RenderWindow &window)
@@ -35,7 +61,7 @@ void Field::update()
     handle_intersections();
     update_zombies_count();
     zombie_spawner();
-    zombie_mover();    
+    zombie_mover();
 
     for (AttackerPlant *attacker_plant : attacker_plants)
     {
@@ -154,11 +180,12 @@ void Field::zombie_specifier(int row)
     int random = dist(gen);
     if (random < 20)
     {
-        zombies[row].push_back(new Zombie(row, 10, 10, 10, 1, "Zombie.png"));
+        zombies[row].push_back(new Zombie(row, settings.zombie_settings[NORMAL].damage, settings.zombie_settings[NORMAL].hp, settings.zombie_settings[NORMAL].hit_rate, settings.zombie_settings[NORMAL].speed, "Zombie.png"));
     }
     else
     {
-        zombies[row].push_back(new Zombie(row, 10, 10, 10, 1, "Yeti.png"));
+        cout << "YETI HERE " << endl;
+        zombies[row].push_back(new Zombie(row, settings.zombie_settings[GIANT].damage, settings.zombie_settings[GIANT].hp, settings.zombie_settings[GIANT].hit_rate, settings.zombie_settings[GIANT].speed, "Yeti.png"));
     }
 }
 
@@ -230,7 +257,7 @@ void Field::zombie_mover()
 
 void Field::plant_sunflower(Tile &tile)
 {
-    Sunflower *new_sunflower = new Sunflower(0, 0, 0);
+    Sunflower *new_sunflower = new Sunflower(settings.plant_settings[SUNFLOWER].hit_rate, settings.plant_settings[SUNFLOWER].hp);
     sunflowers.push_back(new_sunflower);
     new_sunflower->set_position(tile.position);
     new_sunflower->set_row(tile.row);
@@ -240,7 +267,7 @@ void Field::plant_sunflower(Tile &tile)
 
 void Field::plant_peashooter(Tile &tile)
 {
-    Peashooter *new_peashooter = new Peashooter(5, 2, 3, 1000);
+    Peashooter *new_peashooter = new Peashooter(settings.plant_settings[PEASHOOTER].damage, settings.plant_settings[PEASHOOTER].hit_rate, settings.plant_settings[PEASHOOTER].speed, settings.plant_settings[PEASHOOTER].hp);
     attacker_plants.push_back(new_peashooter);
     new_peashooter->set_position(tile.position);
     new_peashooter->set_row(tile.row);
@@ -250,7 +277,7 @@ void Field::plant_peashooter(Tile &tile)
 
 void Field::plant_snowpea(Tile &tile)
 {
-    Snowpea *new_snowpea = new Snowpea(5, 4, 3, 1000);
+    Snowpea *new_snowpea = new Snowpea(settings.plant_settings[SNOWPEA].damage, settings.plant_settings[SNOWPEA].hit_rate, settings.plant_settings[SNOWPEA].speed, settings.plant_settings[SNOWPEA].hp);
     attacker_plants.push_back(new_snowpea);
     new_snowpea->set_position(tile.position);
     new_snowpea->set_row(tile.row);
@@ -260,7 +287,7 @@ void Field::plant_snowpea(Tile &tile)
 
 void Field::plant_wallnut(Tile &tile)
 {
-    Plant *new_wallnut = new Plant(100, 10);
+    Plant *new_wallnut = new Plant(settings.plant_settings[WALLNUT].hp);
     new_wallnut->become_wallnut();
     wallnuts.push_back(new_wallnut);
     new_wallnut->set_position(tile.position);
@@ -302,4 +329,14 @@ Tile *Field::plant_tile_finder(Plant *the_plant)
             if (tile.plant == the_plant)
                 return &tile;
     return NULL;
+}
+
+void Field ::set_settings(Settings &_settings)
+{
+    settings = _settings;
+    attack_time = settings.attack_time;
+    wave_interval = settings.attack_wave_interval;
+    zombies_count = settings.zombies_starting_count;
+    zombies_increase_rate = settings.zombies_increase_rate;
+    zombies_update_time = wave_interval;
 }

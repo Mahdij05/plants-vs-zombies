@@ -25,6 +25,8 @@ enum State
     EXIT
 };
 
+//void print_settings(Settings settings);
+
 class Game
 {
 public:
@@ -37,7 +39,6 @@ private:
     State state = IN_GAME;
     Settings settings;
     Field field;
-    Sunflower sunflower;
     Zombie zombie;
     vector<Zombie *> zombies;
     vector<int> zombies_per_row;
