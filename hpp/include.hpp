@@ -31,6 +31,8 @@ const Vector2f SEED_SLOTS_POS = {11, 2};
 const Vector2f PEASHOOTER_SHOT_OFFSET = {0, 0};
 const Vector2f SUN_BOX_POS = {40, 90};
 const Vector2f SLOTS_SHIFT = {6, 70};
+const Vector2f CRAZY_DAVE_POS = {4, 36};
+const Vector2f CRAZY_DAVE_QOUTE_POS = {237, 50};
 const FloatRect SUN_LANDING_ZONE(13, 2, 46, 46);
 const float SUNFLOWER_SCALE = 0.07;
 const float BACKGROUND_SCALE = 1.4;

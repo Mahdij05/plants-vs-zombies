@@ -45,9 +45,13 @@ public:
     void zombies_draw();
     void tick();
     void set_settings(Settings &_settings);
+    bool are_all_zombies_dead();
+    bool are_zombies_passed_the_yard();
 
 private:
     void handle_intersections();
+    bool all_zombies_dead;
+    bool zombies_passed_the_yard;
     bool is_zombie_towards(AttackerPlant *the_plant);
     Tile *plant_tile_finder(Plant *the_plant);
     vector<vector<Tile>> tiles;

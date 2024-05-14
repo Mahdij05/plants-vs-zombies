@@ -18,6 +18,7 @@ public:
     void eat(Plant *the_plant);
     void freeze();
     void unfreeze();
+    bool is_passed_the_yard();
     bool is_dead;
     FloatRect get_rect();
 

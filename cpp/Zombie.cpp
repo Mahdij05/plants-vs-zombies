@@ -90,3 +90,8 @@ void Zombie::unfreeze()
     speed /= ZOMBIE_FROZEN_SPEED_RATIO;
     frozen_time = NOT_FROZEN;
 }
+
+bool Zombie::is_passed_the_yard()
+{
+    return (get_rect().left + get_rect().width < TOP_LEFT_X);
+}

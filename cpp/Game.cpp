@@ -10,15 +10,24 @@ Game::Game(int width, int height)
     window.setFramerateLimit(MAX_FPS);
     main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
     main_menu_sprite.setTexture(main_menu_texture);
+    crazy_dave_texture.loadFromFile(PICS_PATH + "crazydave.png");
+    crazy_dave_sprite.setTexture(crazy_dave_texture);
+    crazy_dave_quote_texture.loadFromFile(PICS_PATH + "crazydave_quote.png");
+    crazy_dave_quote_sprite.setTexture(crazy_dave_quote_texture);
+    crazy_dave_sprite.setPosition(CRAZY_DAVE_POS);
+    crazy_dave_quote_sprite.setPosition(CRAZY_DAVE_QOUTE_POS);
     read_settings();
     field.set_settings(settings);
     seed_slots.set_settings(settings);
     sun_collected_buffer.loadFromFile(AUDIO_PATH + "sun_collected.ogg");
     sun_collected_sound.setBuffer(sun_collected_buffer);
+    crazy_dave_buffer.loadFromFile(AUDIO_PATH + "crazydave.ogg");
+    crazy_dave_sound.setBuffer(crazy_dave_buffer);
+    victory_buffer.loadFromFile(AUDIO_PATH + "victory.ogg");
+    victory_sound.setBuffer(victory_buffer);
     in_game_music.openFromFile(AUDIO_PATH + "in_game_music.wav");
     in_game_music.setLoop(true);
 }
-
 
 // void print_settings(Settings settings)
 // {
@@ -77,6 +86,15 @@ void Game::update()
             tick();
         field.update();
         update_suns();
+        if (field.are_all_zombies_dead())
+        {
+            state = VICTORY_SCREEN;
+            in_game_music.stop();
+            victory_sound.play();
+            crazy_dave_sound.play();
+        }
+        else if (field.are_zombies_passed_the_yard())
+            state = GAMEOVER_SCREEN;
         break;
     case (PAUSE_MENU):
         break;
@@ -85,6 +103,7 @@ void Game::update()
     case (VICTORY_SCREEN):
         break;
     case (GAMEOVER_SCREEN):
+        cout << "GAMEOVER";
         break;
     default:
         break;
@@ -107,6 +126,9 @@ void Game::render()
         window.draw(main_menu_sprite);
         break;
     case (VICTORY_SCREEN):
+        field.draw_background(window);
+        window.draw(crazy_dave_sprite);
+        window.draw(crazy_dave_quote_sprite);
         break;
     case (GAMEOVER_SCREEN):
         break;
