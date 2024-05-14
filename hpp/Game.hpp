@@ -48,6 +48,8 @@ private:
     Sprite crazy_dave_sprite;
     Texture crazy_dave_quote_texture;
     Sprite crazy_dave_quote_sprite;
+    Sprite game_over_sprite;
+    Texture game_over_texture;
     IntRect start_button;
     SeedSlots seed_slots;
     Clock clock;

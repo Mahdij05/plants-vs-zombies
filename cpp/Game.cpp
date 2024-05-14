@@ -16,6 +16,9 @@ Game::Game(int width, int height)
     crazy_dave_quote_sprite.setTexture(crazy_dave_quote_texture);
     crazy_dave_sprite.setPosition(CRAZY_DAVE_POS);
     crazy_dave_quote_sprite.setPosition(CRAZY_DAVE_QOUTE_POS);
+    game_over_texture.loadFromFile(PICS_PATH + "gameover.png");
+    game_over_sprite.setTexture(game_over_texture);
+    game_over_sprite.setPosition(GAME_OVER_POS);
     read_settings();
     field.set_settings(settings);
     seed_slots.set_settings(settings);
@@ -103,7 +106,6 @@ void Game::update()
     case (VICTORY_SCREEN):
         break;
     case (GAMEOVER_SCREEN):
-        cout << "GAMEOVER";
         break;
     default:
         break;
@@ -131,6 +133,8 @@ void Game::render()
         window.draw(crazy_dave_quote_sprite);
         break;
     case (GAMEOVER_SCREEN):
+        field.draw_background(window);
+        window.draw(game_over_sprite);
         break;
     default:
         break;
