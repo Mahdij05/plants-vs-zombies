@@ -25,7 +25,10 @@ Game::Game(int width, int height)
     crazy_dave_sound.setBuffer(crazy_dave_buffer);
     victory_buffer.loadFromFile(AUDIO_PATH + "victory.ogg");
     victory_sound.setBuffer(victory_buffer);
-
+    defeat_buffer.loadFromFile(AUDIO_PATH + "defeat.ogg");
+    defeat_sound.setBuffer(defeat_buffer);
+    nooo_buffer.loadFromFile(AUDIO_PATH + "nooo.ogg");
+    nooo_sound.setBuffer(nooo_buffer);
     in_game_music.openFromFile(AUDIO_PATH + "in_game_music.ogg");
     main_menu_music.openFromFile(AUDIO_PATH + "mainmenu_music.ogg");
     main_menu_music.setLoop(true);
@@ -98,7 +101,12 @@ void Game::update()
             crazy_dave_sound.play();
         }
         else if (field.are_zombies_passed_the_yard())
+        {
             state = GAMEOVER_SCREEN;
+            in_game_music.stop();
+            defeat_sound.play();
+            nooo_sound.play();
+        }
         break;
     case (PAUSE_MENU):
         break;
