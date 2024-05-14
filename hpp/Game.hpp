@@ -25,13 +25,10 @@ enum State
     EXIT
 };
 
-// void print_settings(Settings settings);
-
 class Game
 {
 public:
     Game(int _width, int _height);
-    //~Game();
     void run();
     RenderWindow window;
 
@@ -39,9 +36,6 @@ private:
     State state = IN_GAME;
     Settings settings;
     Field field;
-    Zombie zombie;
-    vector<Zombie *> zombies;
-    vector<int> zombies_per_row;
     Texture main_menu_texture;
     Sprite main_menu_sprite;
     Texture crazy_dave_texture;
@@ -67,6 +61,8 @@ private:
     Sound defeat_sound;
     Music in_game_music;
     Music main_menu_music;
+    void load_sprites();
+    void load_sounds();
     void read_settings();
     void tick();
     void update();

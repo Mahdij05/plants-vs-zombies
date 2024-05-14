@@ -28,6 +28,11 @@ bool Shot::is_popped()
     return popped;
 }
 
+bool Shot::is_out()
+{
+    return (sprite.getPosition().x + sprite.getGlobalBounds().width > WIDTH);
+}
+
 void Shot::handle_intersection(vector<Zombie *> &same_row_zombies)
 {
     for (int i = 0; i < same_row_zombies.size(); i++)

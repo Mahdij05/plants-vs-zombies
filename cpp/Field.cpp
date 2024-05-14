@@ -8,37 +8,6 @@ Field::Field()
     tiles_init();
 }
 
-void print_settings(Settings settings)
-{
-    std::cout << "Zombie Settings:\n";
-    for (int i = 0; i < NUM_OF_ZOMBIES_TYPE; i++)
-    {
-        std::cout << "Zombie Type " << i + 1 << " - Damage: " << settings.zombie_settings[i].damage
-                  << ", HP: " << settings.zombie_settings[i].hp
-                  << ", Hit Rate: " << settings.zombie_settings[i].hit_rate
-                  << ", Speed: " << settings.zombie_settings[i].speed << std::endl;
-    }
-
-    std::cout << "\nPlant Settings:\n";
-    for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
-    {
-        std::cout << "Plant Type " << i + 1 << " - Damage: " << settings.plant_settings[i].damage
-                  << ", HP: " << settings.plant_settings[i].hp
-                  << ", Cool Down: " << settings.plant_settings[i].cool_down
-                  << ", Hit Rate: " << settings.plant_settings[i].hit_rate
-                  << ", Speed: " << settings.plant_settings[i].speed
-                  << ", Price: " << settings.plant_settings[i].price << std::endl;
-    }
-
-    std::cout << "\nOther Settings:\n";
-    std::cout << "Attack Total Time: " << settings.attack_time << std::endl;
-    std::cout << "Attack Period Time: " << settings.attack_wave_interval << std::endl;
-    std::cout << "Zombies Starting Count: " << settings.zombies_starting_count << std::endl;
-    std::cout << "Zombies Increase Rate: " << settings.zombies_increase_rate << std::endl;
-    std::cout << "Sun Speed: " << settings.sun_speed << std::endl;
-    std::cout << "Sun Interval: " << settings.sun_interval << std::endl;
-}
-
 void Field::draw_background(RenderWindow &window)
 {
     window.draw(bg_sprite);
@@ -58,64 +27,15 @@ void Field::draw_background(RenderWindow &window)
 
 void Field::update()
 {
-    handle_intersections();
+    handle_shots_intersections();
     if (passed_time <= attack_time)
         update_zombies_count();
     zombie_spawner();
-    zombie_mover();
-
-    for (AttackerPlant *attacker_plant : attacker_plants)
-    {
-        if (attacker_plant->is_dead())
-        {
-            attacker_plants.erase(remove(attacker_plants.begin(), attacker_plants.end(), attacker_plant));
-            delete attacker_plant;
-            Tile *plant_tile = plant_tile_finder(attacker_plant);
-            plant_tile->plant = NULL;
-            plant_tile->is_occupied = false;
-        }
-        else if (is_zombie_towards(attacker_plant))
-            attacker_plant->update(shots);
-    }
-
-    for (Sunflower *sunflower : sunflowers)
-    {
-        if (sunflower->is_dead())
-        {
-            sunflowers.erase(remove(sunflowers.begin(), sunflowers.end(), sunflower));
-            delete sunflower;
-            Tile *plant_tile = plant_tile_finder(sunflower);
-            plant_tile->plant = NULL;
-            plant_tile->is_occupied = false;
-        }
-        else
-        {
-            if(sunflower->has_new_sun())
-            {
-                produced_suns.push_back(new Sun(0));
-                produced_suns[produced_suns.size()-1]->set_position(sunflower->get_position());
-                cout << "I HAVE NEW SUN" << endl;
-            }
-        }
-    }
-
-    for (Plant *wallnut : wallnuts)
-    {
-        if (wallnut->is_dead())
-        {
-            wallnuts.erase(remove(wallnuts.begin(), wallnuts.end(), wallnut));
-            delete wallnut;
-            Tile *plant_tile = plant_tile_finder(wallnut);
-            plant_tile->plant = NULL;
-            plant_tile->is_occupied = false;
-        }
-        // else
-        // wallnut->update();
-    }
-
-    for (auto &row : shots)
-        for (Shot *shot : row)
-            shot->move();
+    update_zombies();
+    update_attacker_plants();
+    update_sunflowers();
+    update_wallnuts();
+    update_shots();
 }
 
 void Field::tiles_init()
@@ -131,11 +51,6 @@ void Field::tiles_init()
             tiles[i][j].row = i;
             tiles[i][j].col = j;
         }
-}
-
-vector<vector<Tile>> Field::get_tiles()
-{
-    return tiles;
 }
 
 bool Field::contains(Vector2i mouse_position)
@@ -159,10 +74,6 @@ void Field::plant(string seed_name, Vector2i mouse_position)
                     plant_snowpea(tile);
                 else if (seed_name == "wallnut")
                     plant_wallnut(tile);
-                else if (seed_name == "melonpult")
-                {
-                    // attacker_plants.push_back(new Melonpult());
-                }
             }
         }
 }
@@ -192,7 +103,7 @@ void Field::zombie_specifier(int row)
     }
     else
     {
-        zombies[row].push_back(new Zombie(row, settings.zombie_settings[GIANT].damage, settings.zombie_settings[GIANT].hp, settings.zombie_settings[GIANT].hit_rate, settings.zombie_settings[GIANT].speed, "Yeti.png"));
+        zombies[row].push_back(new Zombie(row, settings.zombie_settings[GIANT].damage, settings.zombie_settings[GIANT].hp, settings.zombie_settings[GIANT].hit_rate, settings.zombie_settings[GIANT].speed, "giant.png"));
     }
 }
 
@@ -220,10 +131,6 @@ void Field::update_zombies_count()
         {
             zombies_per_row[rows[i]]++;
         }
-        // for (int i = 0; i < TILE_PER_COL; i++)
-        // {
-        //     cout << "ROW " << i << " : " << zombies_per_row[i] << endl;
-        // }
         zombie_clock.restart();
         startTime = zombie_clock.getElapsedTime();
     }
@@ -255,7 +162,7 @@ void Field::zombie_spawner()
     }
 }
 
-void Field::zombie_mover()
+void Field::update_zombies()
 {
     all_zombies_dead = true;
     zombies_passed_the_yard = false;
@@ -325,7 +232,7 @@ void Field::tick()
             zombie->tick();
 }
 
-void Field::handle_intersections()
+void Field::handle_shots_intersections()
 {
     for (int i = 0; i < shots.size(); i++)
         for (int j = 0; j < shots[i].size(); j++)
@@ -378,12 +285,12 @@ bool Field::are_zombies_passed_the_yard()
     return zombies_passed_the_yard;
 }
 
-vector<Sun*> Field:: get_produced_suns()
+vector<Sun *> Field::get_produced_suns()
 {
     return produced_suns;
 }
 
-void Field:: delete_out_suns()
+void Field::delete_out_suns()
 {
     for (int i = 0; i < produced_suns.size(); i++)
     {
@@ -393,5 +300,74 @@ void Field:: delete_out_suns()
             produced_suns.erase(produced_suns.begin() + i);
         }
     }
+}
 
+void Field::update_attacker_plants()
+{
+    for (AttackerPlant *attacker_plant : attacker_plants)
+    {
+        if (attacker_plant->is_dead())
+        {
+            attacker_plants.erase(remove(attacker_plants.begin(), attacker_plants.end(), attacker_plant));
+            delete attacker_plant;
+            Tile *plant_tile = plant_tile_finder(attacker_plant);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
+        else if (is_zombie_towards(attacker_plant))
+            attacker_plant->update(shots);
+    }
+}
+
+void Field::update_sunflowers()
+{
+    for (Sunflower *sunflower : sunflowers)
+    {
+        if (sunflower->is_dead())
+        {
+            sunflowers.erase(remove(sunflowers.begin(), sunflowers.end(), sunflower));
+            delete sunflower;
+            Tile *plant_tile = plant_tile_finder(sunflower);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
+        else
+        {
+            if (sunflower->has_new_sun())
+            {
+                produced_suns.push_back(new Sun(0));
+                produced_suns[produced_suns.size() - 1]->set_position(sunflower->get_position());
+            }
+        }
+    }
+}
+
+void Field::update_wallnuts()
+{
+
+    for (Plant *wallnut : wallnuts)
+    {
+        if (wallnut->is_dead())
+        {
+            wallnuts.erase(remove(wallnuts.begin(), wallnuts.end(), wallnut));
+            delete wallnut;
+            Tile *plant_tile = plant_tile_finder(wallnut);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
+    }
+}
+
+void Field::update_shots()
+{
+    for (auto &row : shots)
+        for (Shot *shot : row)
+        {
+            shot->move();
+            if (shot->is_out())
+            {
+                delete shot;
+                row.erase(remove(row.begin(), row.end(), shot));
+            }
+        }
 }

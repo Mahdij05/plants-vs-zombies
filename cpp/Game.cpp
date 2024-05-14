@@ -4,70 +4,17 @@ class Field;
 class Sunflower;
 
 Game::Game(int width, int height)
-    : field(), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU), zombie(1, 10, 10, 10, 1, "Zombie.png"), zombies_per_row(5)
+    : field(), start_button(START_LEFT_X, START_TOP_Y, START_WIDTH, START_HEIGHT), state(MAIN_MENU)
 {
     window.create(VideoMode(width, height), GAME_NAME);
     window.setFramerateLimit(MAX_FPS);
-    main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
-    main_menu_sprite.setTexture(main_menu_texture);
-    crazy_dave_texture.loadFromFile(PICS_PATH + "crazydave.png");
-    crazy_dave_sprite.setTexture(crazy_dave_texture);
-    crazy_dave_quote_texture.loadFromFile(PICS_PATH + "crazydave_quote.png");
-    crazy_dave_quote_sprite.setTexture(crazy_dave_quote_texture);
-    crazy_dave_sprite.setPosition(CRAZY_DAVE_POS);
-    crazy_dave_quote_sprite.setPosition(CRAZY_DAVE_QOUTE_POS);
-    game_over_texture.loadFromFile(PICS_PATH + "gameover.png");
-    game_over_sprite.setTexture(game_over_texture);
-    game_over_sprite.setPosition(GAME_OVER_POS);
+    load_sprites();
+    load_sounds();
     read_settings();
     field.set_settings(settings);
     seed_slots.set_settings(settings);
-    sun_collected_buffer.loadFromFile(AUDIO_PATH + "sun_collected.ogg");
-    sun_collected_sound.setBuffer(sun_collected_buffer);
-    crazy_dave_buffer.loadFromFile(AUDIO_PATH + "crazydave.ogg");
-    crazy_dave_sound.setBuffer(crazy_dave_buffer);
-    victory_buffer.loadFromFile(AUDIO_PATH + "victory.ogg");
-    victory_sound.setBuffer(victory_buffer);
-    defeat_buffer.loadFromFile(AUDIO_PATH + "defeat.ogg");
-    defeat_sound.setBuffer(defeat_buffer);
-    nooo_buffer.loadFromFile(AUDIO_PATH + "nooo.ogg");
-    nooo_sound.setBuffer(nooo_buffer);
-    in_game_music.openFromFile(AUDIO_PATH + "in_game_music.ogg");
-    main_menu_music.openFromFile(AUDIO_PATH + "mainmenu_music.ogg");
-    main_menu_music.setLoop(true);
-    in_game_music.setLoop(true);
 }
 
-// void print_settings(Settings settings)
-// {
-//     std::cout << "Zombie Settings:\n";
-//     for (int i = 0; i < NUM_OF_ZOMBIES_TYPE; i++)
-//     {
-//         std::cout << "Zombie Type " << i + 1 << " - Damage: " << settings.zombie_settings[i].damage
-//                   << ", HP: " << settings.zombie_settings[i].hp
-//                   << ", Hit Rate: " << settings.zombie_settings[i].hit_rate
-//                   << ", Speed: " << settings.zombie_settings[i].speed << std::endl;
-//     }
-
-//     std::cout << "\nPlant Settings:\n";
-//     for (int i = 0; i < NUM_OF_PLANTS_TYPE; i++)
-//     {
-//         std::cout << "Plant Type " << i + 1 << " - Damage: " << settings.plant_settings[i].damage
-//                   << ", HP: " << settings.plant_settings[i].hp
-//                   << ", Cool Down: " << settings.plant_settings[i].cool_down
-//                   << ", Hit Rate: " << settings.plant_settings[i].hit_rate
-//                   << ", Speed: " << settings.plant_settings[i].speed
-//                   << ", Price: " << settings.plant_settings[i].price << std::endl;
-//     }
-
-//     std::cout << "\nOther Settings:\n";
-//     std::cout << "Attack Total Time: " << settings.attack_time << std::endl;
-//     std::cout << "Attack Period Time: " << settings.attack_wave_interval << std::endl;
-//     std::cout << "Zombies Starting Count: " << settings.zombies_starting_count << std::endl;
-//     std::cout << "Zombies Increase Rate: " << settings.zombies_increase_rate << std::endl;
-//     std::cout << "Sun Speed: " << settings.sun_speed << std::endl;
-//     std::cout << "Sun Interval: " << settings.sun_interval << std::endl;
-// }
 void Game::run()
 {
     main_menu_music.play();
@@ -77,6 +24,7 @@ void Game::run()
         render();
         handle_events();
     }
+    in_game_music.stop();
     exit(0);
 }
 
@@ -89,9 +37,8 @@ void Game::tick()
 
 void Game::update()
 {
-    switch (state)
+    if (state == IN_GAME)
     {
-    case (IN_GAME):
         if (clock.getElapsedTime().asSeconds() >= 1)
             tick();
         field.update();
@@ -110,17 +57,6 @@ void Game::update()
             defeat_sound.play();
             nooo_sound.play();
         }
-        break;
-    case (PAUSE_MENU):
-        break;
-    case (MAIN_MENU):
-        break;
-    case (VICTORY_SCREEN):
-        break;
-    case (GAMEOVER_SCREEN):
-        break;
-    default:
-        break;
     }
 }
 
@@ -168,9 +104,6 @@ void Game::handle_events()
         case (Event::MouseButtonPressed):
             handle_mouse_press(event);
             break;
-        case (Event::MouseButtonReleased):
-            handle_mouse_release(event);
-            break;
         default:
             break;
         }
@@ -206,11 +139,6 @@ void Game::handle_mouse_press(Event the_event)
             seed_slots.handle_mouse_press(mouse_position);
         break;
     }
-}
-
-void Game::handle_mouse_release(Event the_event)
-{
-    // to fill
 }
 
 void Game::read_settings()
@@ -312,4 +240,37 @@ void Game::handle_suns_press(Vector2i mouse_position)
             field.get_produced_suns()[j]->become_collected();
         }
     }
+}
+
+void Game::load_sprites()
+{
+    main_menu_texture.loadFromFile(PICS_PATH + "mainmenu.png");
+    main_menu_sprite.setTexture(main_menu_texture);
+    crazy_dave_texture.loadFromFile(PICS_PATH + "crazydave.png");
+    crazy_dave_sprite.setTexture(crazy_dave_texture);
+    crazy_dave_quote_texture.loadFromFile(PICS_PATH + "crazydave_quote.png");
+    crazy_dave_quote_sprite.setTexture(crazy_dave_quote_texture);
+    crazy_dave_sprite.setPosition(CRAZY_DAVE_POS);
+    crazy_dave_quote_sprite.setPosition(CRAZY_DAVE_QOUTE_POS);
+    game_over_texture.loadFromFile(PICS_PATH + "gameover.png");
+    game_over_sprite.setTexture(game_over_texture);
+    game_over_sprite.setPosition(GAME_OVER_POS);
+}
+
+void Game::load_sounds()
+{
+    sun_collected_buffer.loadFromFile(AUDIO_PATH + "sun_collected.ogg");
+    sun_collected_sound.setBuffer(sun_collected_buffer);
+    crazy_dave_buffer.loadFromFile(AUDIO_PATH + "crazydave.ogg");
+    crazy_dave_sound.setBuffer(crazy_dave_buffer);
+    victory_buffer.loadFromFile(AUDIO_PATH + "victory.ogg");
+    victory_sound.setBuffer(victory_buffer);
+    defeat_buffer.loadFromFile(AUDIO_PATH + "defeat.ogg");
+    defeat_sound.setBuffer(defeat_buffer);
+    nooo_buffer.loadFromFile(AUDIO_PATH + "nooo.ogg");
+    nooo_sound.setBuffer(nooo_buffer);
+    in_game_music.openFromFile(AUDIO_PATH + "in_game_music.ogg");
+    main_menu_music.openFromFile(AUDIO_PATH + "mainmenu_music.ogg");
+    main_menu_music.setLoop(true);
+    in_game_music.setLoop(true);
 }

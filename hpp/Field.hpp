@@ -26,33 +26,35 @@ class Field
 {
 public:
     Field();
-    void occupy();
     void draw_background(RenderWindow &window);
     bool contains(Vector2i mouse_position);
     void plant(string seed_name, Vector2i mouse_position);
+    void update();
+    void tick();
+    void set_settings(Settings &_settings);
+    bool are_all_zombies_dead();
+    bool are_zombies_passed_the_yard();
+    vector<Sun *> get_produced_suns();
+    void delete_out_suns();
+    void occupy();
+
+private:
     void plant_sunflower(Tile &tile);
     void plant_peashooter(Tile &tile);
     void plant_snowpea(Tile &tile);
     void plant_wallnut(Tile &tile);
     void plant_melonpult(Tile &tile);
     void tiles_init();
-    void update();
-    vector<vector<Tile>> get_tiles();
     vector<int> generate_random_number(int num);
     void update_zombies_count();
     void zombie_specifier(int row);
     void zombie_spawner();
-    void zombie_mover();
-    void zombies_draw();
-    void tick();
-    void set_settings(Settings &_settings);
-    bool are_all_zombies_dead();
-    bool are_zombies_passed_the_yard();
-    vector<Sun*> get_produced_suns();
-    void delete_out_suns();
-
-private:
-    void handle_intersections();
+    void update_zombies();
+    void update_attacker_plants();
+    void update_sunflowers();
+    void update_wallnuts();
+    void update_shots();
+    void handle_shots_intersections();
     bool all_zombies_dead;
     bool zombies_passed_the_yard;
     bool is_zombie_towards(AttackerPlant *the_plant);

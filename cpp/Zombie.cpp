@@ -82,12 +82,17 @@ void Zombie::tick()
 
 void Zombie::freeze()
 {
-    speed *= ZOMBIE_FROZEN_SPEED_RATIO;
-    frozen_time = FROZEN_PEA_IMPACT_DURATION;
+    if (!is_frozen)
+    {
+        speed *= ZOMBIE_FROZEN_SPEED_RATIO;
+        frozen_time = FROZEN_PEA_IMPACT_DURATION;
+        is_frozen = true;
+    }
 }
 
 void Zombie::unfreeze()
 {
+    is_frozen = false;
     speed /= ZOMBIE_FROZEN_SPEED_RATIO;
     frozen_time = NOT_FROZEN;
 }
