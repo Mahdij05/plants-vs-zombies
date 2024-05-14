@@ -6,6 +6,7 @@ Sun::Sun(int _speed)
     set_initial_position();
     speed_y = _speed;
     speed_x = 0;
+    is_collected=false;
 }
 
 void Sun::fall()
@@ -62,5 +63,15 @@ void Sun :: collect_sun()
     double speed_ratio = abs(sprite.getPosition().x - landing_zone.x) / abs(sprite.getPosition().y - landing_zone.y);
     speed_y = COLLECTING_SUN_SPEED_RATIO * SUN_SPEED / (sqrt(speed_ratio * speed_ratio + 1));
     speed_x = speed_ratio * speed_y;
+
+}
+
+void Sun:: become_collected()
+{
+    is_collected=true;
+}
+bool Sun:: has_collected()
+{
+    return is_collected;
 
 }

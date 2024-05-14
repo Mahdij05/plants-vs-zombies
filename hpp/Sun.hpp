@@ -15,12 +15,15 @@ public:
     void reverse_speed();
     void set_position(Vector2f pos);
     void collect_sun();
+    void become_collected();
+    bool has_collected();
 
 private:
     Texture texture;
     Sprite sprite;
     float speed_y;
     float speed_x;
+    bool is_collected;
 };
 
 #endif

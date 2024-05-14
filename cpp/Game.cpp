@@ -256,20 +256,22 @@ void Game::handle_suns_press(Vector2i mouse_position)
 {
     for (int i = 0; i < suns.size(); i++)
     {
-        if (suns[i]->contains(mouse_position))
+        if (suns[i]->contains(mouse_position) && !suns[i]->has_collected())
         {
             sun_collected_sound.play();
             suns[i]->reverse_speed();
             seed_slots.gain_sun();
+            suns[i]->become_collected();
         }
     }
     for (int j = 0; j < field.get_produced_suns().size(); j++)
     {
-        if (field.get_produced_suns()[j]->contains(mouse_position))
+        if (field.get_produced_suns()[j]->contains(mouse_position) && !field.get_produced_suns()[j]->has_collected())
         {
             sun_collected_sound.play();
             field.get_produced_suns()[j]->collect_sun();
             seed_slots.gain_sun();
+            field.get_produced_suns()[j]->become_collected();
         }
     }
 }
