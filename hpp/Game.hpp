@@ -25,8 +25,6 @@ enum State
     EXIT
 };
 
-// void print_settings(Settings settings);
-
 class Game
 {
 public:
@@ -39,9 +37,6 @@ private:
     State state = IN_GAME;
     Settings settings;
     Field field;
-    Zombie zombie;
-    vector<Zombie *> zombies;
-    vector<int> zombies_per_row;
     Texture main_menu_texture;
     Sprite main_menu_sprite;
     Texture crazy_dave_texture;

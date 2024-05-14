@@ -90,10 +90,10 @@ void Field::update()
         }
         else
         {
-            if(sunflower->has_new_sun())
+            if (sunflower->has_new_sun())
             {
                 produced_suns.push_back(new Sun(0));
-                produced_suns[produced_suns.size()-1]->set_position(sunflower->get_position());
+                produced_suns[produced_suns.size() - 1]->set_position(sunflower->get_position());
                 cout << "I HAVE NEW SUN" << endl;
             }
         }
@@ -192,7 +192,7 @@ void Field::zombie_specifier(int row)
     }
     else
     {
-        zombies[row].push_back(new Zombie(row, settings.zombie_settings[GIANT].damage, settings.zombie_settings[GIANT].hp, settings.zombie_settings[GIANT].hit_rate, settings.zombie_settings[GIANT].speed, "Yeti.png"));
+        zombies[row].push_back(new Zombie(row, settings.zombie_settings[GIANT].damage, settings.zombie_settings[GIANT].hp, settings.zombie_settings[GIANT].hit_rate, settings.zombie_settings[GIANT].speed, "giant.png"));
     }
 }
 
@@ -378,12 +378,12 @@ bool Field::are_zombies_passed_the_yard()
     return zombies_passed_the_yard;
 }
 
-vector<Sun*> Field:: get_produced_suns()
+vector<Sun *> Field::get_produced_suns()
 {
     return produced_suns;
 }
 
-void Field:: delete_out_suns()
+void Field::delete_out_suns()
 {
     for (int i = 0; i < produced_suns.size(); i++)
     {
@@ -393,5 +393,4 @@ void Field:: delete_out_suns()
             produced_suns.erase(produced_suns.begin() + i);
         }
     }
-
 }

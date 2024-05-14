@@ -30,6 +30,7 @@ private:
     bool is_mouth_empty;
     int passed_time;
     int frozen_time;
+    bool is_frozen;
     Texture texture;
     Sprite sprite;
     SoundBuffer eating_buffer;
