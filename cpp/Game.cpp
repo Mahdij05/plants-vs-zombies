@@ -25,7 +25,10 @@ Game::Game(int width, int height)
     crazy_dave_sound.setBuffer(crazy_dave_buffer);
     victory_buffer.loadFromFile(AUDIO_PATH + "victory.ogg");
     victory_sound.setBuffer(victory_buffer);
+    
     in_game_music.openFromFile(AUDIO_PATH + "in_game_music.wav");
+    main_menu_music.openFromFile(AUDIO_PATH + "mainmenu_music.wav");
+    main_menu_music.setLoop(true);
     in_game_music.setLoop(true);
 }
 
@@ -61,6 +64,7 @@ Game::Game(int width, int height)
 // }
 void Game::run()
 {
+    main_menu_music.play();
     while (window.isOpen() && state != EXIT)
     {
         update();
@@ -170,6 +174,7 @@ void Game::handle_mouse_press(Event the_event)
         if (start_button.contains(mouse_position))
         {
             state = IN_GAME;
+            main_menu_music.stop();
             in_game_music.play();
         };
         break;
@@ -271,7 +276,6 @@ void Game::draw_suns()
     {
         field.get_produced_suns()[j]->draw(window);
     }
-
 }
 
 void Game::handle_suns_press(Vector2i mouse_position)
