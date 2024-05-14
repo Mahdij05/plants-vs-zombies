@@ -278,6 +278,9 @@ void Field::tick()
         sunflower->tick();
     for (Plant *wallnut : wallnuts)
         wallnut->tick();
+    for (auto &row : zombies)
+        for (Zombie *zombie : row)
+            zombie->tick();
 }
 
 void Field::handle_intersections()

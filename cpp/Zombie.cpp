@@ -12,6 +12,9 @@ Zombie ::Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, st
     texture.loadFromFile(PICS_PATH + image_name);
     sprite.setTexture(texture);
     is_dead = false;
+    passed_time = hit_rate;
+    eating_buffer.loadFromFile(AUDIO_PATH + "eating_sound.ogg");
+    eating_sound.setBuffer(eating_buffer);
 }
 void Zombie::draw(RenderWindow &window)
 {
@@ -48,6 +51,10 @@ void Zombie::handle_intersection(vector<Tile> &same_row_tiles)
             eat(tile.plant);
             break;
         }
+        else
+        {
+            is_mouth_empty = true;
+        }
     }
     if (!is_reached_a_plant)
         move();
@@ -55,5 +62,15 @@ void Zombie::handle_intersection(vector<Tile> &same_row_tiles)
 
 void Zombie::eat(Plant *the_plant)
 {
-    the_plant->get_eaten(damage);
+    if ((passed_time % hit_rate == 0 && passed_time != 0) || is_mouth_empty == true)
+    {
+        the_plant->get_eaten(damage);
+        is_mouth_empty = false;
+        eating_sound.play();
+    }
+}
+
+void Zombie::tick()
+{
+    passed_time++;
 }
