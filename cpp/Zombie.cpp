@@ -1,4 +1,5 @@
 #include "../hpp/Zombie.hpp"
+#include "../hpp/Field.hpp"
 
 Zombie ::Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, string image_name)
 {
@@ -32,4 +33,27 @@ void Zombie::get_hit(int shot_damage)
 FloatRect Zombie::get_rect()
 {
     return sprite.getGlobalBounds();
+}
+
+void Zombie::handle_intersection(vector<Tile> &same_row_tiles)
+{
+    bool is_reached_a_plant = false;
+    for (Tile &tile : same_row_tiles)
+    {
+        if (tile.is_occupied == false)
+            continue;
+        if (sprite.getGlobalBounds().intersects(tile.plant->get_rect()))
+        {
+            is_reached_a_plant = true;
+            eat(tile.plant);
+            break;
+        }
+    }
+    if (!is_reached_a_plant)
+        move();
+}
+
+void Zombie::eat(Plant *the_plant)
+{
+    the_plant->get_eaten(damage);
 }

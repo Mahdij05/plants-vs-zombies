@@ -35,18 +35,53 @@ void Field::update()
     handle_intersections();
     update_zombies_count();
     zombie_spawner();
-    zombie_mover();
+    zombie_mover();    
 
     for (AttackerPlant *attacker_plant : attacker_plants)
-        attacker_plant->update(shots);
+    {
+        if (attacker_plant->is_dead())
+        {
+            attacker_plants.erase(remove(attacker_plants.begin(), attacker_plants.end(), attacker_plant));
+            delete attacker_plant;
+            Tile *plant_tile = plant_tile_finder(attacker_plant);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
+        else
+            attacker_plant->update(shots);
+    }
+
+    for (Sunflower *sunflower : sunflowers)
+    {
+        if (sunflower->is_dead())
+        {
+            sunflowers.erase(remove(sunflowers.begin(), sunflowers.end(), sunflower));
+            delete sunflower;
+            Tile *plant_tile = plant_tile_finder(sunflower);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
+        // else
+        // sunflower->update();
+    }
+
+    for (Plant *wallnut : wallnuts)
+    {
+        if (wallnut->is_dead())
+        {
+            wallnuts.erase(remove(wallnuts.begin(), wallnuts.end(), wallnut));
+            delete wallnut;
+            Tile *plant_tile = plant_tile_finder(wallnut);
+            plant_tile->plant = NULL;
+            plant_tile->is_occupied = false;
+        }
+        // else
+        // wallnut->update();
+    }
 
     for (auto &row : shots)
         for (Shot *shot : row)
             shot->move();
-    // for (Sunflower *sunflower : sunflowers)
-    // sunflower->update();
-    // for (Plant *wallnut : wallnuts)
-    // wallnut->update();
 }
 
 void Field::tiles_init()
@@ -190,7 +225,7 @@ void Field::zombie_mover()
 {
     for (int i = 0; i < zombies.size(); i++)
         for (int j = 0; j < zombies[i].size(); j++)
-            zombies[i][j]->move();
+            zombies[i][j]->handle_intersection(tiles[i]);
 }
 
 void Field::plant_sunflower(Tile &tile)
@@ -205,17 +240,17 @@ void Field::plant_sunflower(Tile &tile)
 
 void Field::plant_peashooter(Tile &tile)
 {
-    Peashooter *new_peashooter = new Peashooter(5, 2, 3);
+    Peashooter *new_peashooter = new Peashooter(5, 2, 3, 1000);
     attacker_plants.push_back(new_peashooter);
     new_peashooter->set_position(tile.position);
     new_peashooter->set_row(tile.row);
     tile.is_occupied = true;
-    tile.plant = new_peashooter;
+    tile.plant = dynamic_cast<Plant *>(new_peashooter);
 }
 
 void Field::plant_snowpea(Tile &tile)
 {
-    Snowpea *new_snowpea = new Snowpea(5, 4, 3);
+    Snowpea *new_snowpea = new Snowpea(5, 4, 3, 1000);
     attacker_plants.push_back(new_snowpea);
     new_snowpea->set_position(tile.position);
     new_snowpea->set_row(tile.row);
@@ -258,4 +293,13 @@ void Field::handle_intersections()
                 j--;
             }
         }
+}
+
+Tile *Field::plant_tile_finder(Plant *the_plant)
+{
+    for (vector<Tile> &row : tiles)
+        for (Tile &tile : row)
+            if (tile.plant == the_plant)
+                return &tile;
+    return NULL;
 }

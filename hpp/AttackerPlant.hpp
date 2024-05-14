@@ -8,7 +8,7 @@
 class AttackerPlant : public Plant
 {
 public:
-    AttackerPlant(int _damage, int _hit_rate, int _speed);
+    AttackerPlant(int _damage, int _hit_rate, int _speed, int hp);
     virtual void shoot(vector<vector<Shot *>> &shots) = 0;
     void update(vector<vector<Shot *>> &shots);
 
