@@ -58,5 +58,6 @@ const int GIANT = 1;
 const int SUN_SHIFT = 100;
 const int SUN_PRICE = 25;
 const int COLLECTING_SUN_SPEED_RATIO = -7;
+const int SUN_SPEED = 1;
 
 #endif

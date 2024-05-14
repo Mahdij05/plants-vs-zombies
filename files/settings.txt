@@ -4,7 +4,7 @@ normal 5 50 5 1
 giant 8 150 6 1
 PLANTS:
 type damage hp cool-down hit-rate speed price
-sunflower 15 45 10 8 7 50
+sunflower 15 45 10 3 7 50
 peashooter 18 40 10 3 7 100
 snowpea 10 40 10 4 7 175
 wallnut 5 100 10 5 7 50

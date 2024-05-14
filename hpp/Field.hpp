@@ -5,6 +5,7 @@
 #include "Zombie.hpp"
 #include "Plant.hpp"
 #include "Settings.hpp"
+#include "Sun.hpp"
 
 #ifndef FIELD_HPP
 #define FIELD_HPP
@@ -45,6 +46,8 @@ public:
     void zombies_draw();
     void tick();
     void set_settings(Settings &_settings);
+    vector<Sun*> get_produced_suns();
+    void delete_out_suns();
 
 private:
     void handle_intersections();
@@ -54,6 +57,7 @@ private:
     vector<AttackerPlant *> attacker_plants;
     vector<Plant *> wallnuts;
     vector<Sunflower *> sunflowers;
+    vector<Sun *> produced_suns;
     vector<vector<Shot *>> shots;
     Texture bg_texture;
     Sprite bg_sprite;

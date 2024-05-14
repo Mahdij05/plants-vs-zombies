@@ -13,6 +13,8 @@ public:
     bool is_out();
     bool contains(Vector2i mouse_position);
     void reverse_speed();
+    void set_position(Vector2f pos);
+    void collect_sun();
 
 private:
     Texture texture;

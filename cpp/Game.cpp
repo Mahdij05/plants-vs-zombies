@@ -228,9 +228,14 @@ void Game::update_suns()
             suns.erase(suns.begin() + i);
         }
     }
+    field.delete_out_suns();
     for (int i = 0; i < suns.size(); i++)
     {
         suns[i]->fall();
+    }
+    for (int j = 0; j < field.get_produced_suns().size(); j++)
+    {
+        field.get_produced_suns()[j]->fall();
     }
 }
 
@@ -240,6 +245,11 @@ void Game::draw_suns()
     {
         suns[i]->draw(window);
     }
+    for (int j = 0; j < field.get_produced_suns().size(); j++)
+    {
+        field.get_produced_suns()[j]->draw(window);
+    }
+
 }
 
 void Game::handle_suns_press(Vector2i mouse_position)
@@ -250,6 +260,15 @@ void Game::handle_suns_press(Vector2i mouse_position)
         {
             sun_collected_sound.play();
             suns[i]->reverse_speed();
+            seed_slots.gain_sun();
+        }
+    }
+    for (int j = 0; j < field.get_produced_suns().size(); j++)
+    {
+        if (field.get_produced_suns()[j]->contains(mouse_position))
+        {
+            sun_collected_sound.play();
+            field.get_produced_suns()[j]->collect_sun();
             seed_slots.gain_sun();
         }
     }

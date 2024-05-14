@@ -207,7 +207,6 @@ bool SeedSlots::is_down()
 
 void SeedSlots::set_settings(Settings &_settings)
 {
-    cout << "COST " << _settings.plant_settings[SUNFLOWER].price << endl;
     seeds[SUNFLOWER].set_cool_down(_settings.plant_settings[SUNFLOWER].cool_down);
     seeds[SUNFLOWER].set_cost(_settings.plant_settings[SUNFLOWER].price);
     seeds[PEASHOOTER].set_cool_down(_settings.plant_settings[PEASHOOTER].cool_down);

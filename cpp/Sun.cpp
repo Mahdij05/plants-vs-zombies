@@ -50,3 +50,17 @@ void Sun::reverse_speed()
     speed_y = COLLECTING_SUN_SPEED_RATIO * speed_y / (sqrt(speed_ratio * speed_ratio + 1));
     speed_x = speed_ratio * speed_y;
 }
+
+void Sun:: set_position(Vector2f pos)
+{
+    sprite.setPosition(pos);
+}
+
+void Sun :: collect_sun()
+{
+    Vector2f landing_zone = {SUN_LANDING_ZONE.left, SUN_LANDING_ZONE.top};
+    double speed_ratio = abs(sprite.getPosition().x - landing_zone.x) / abs(sprite.getPosition().y - landing_zone.y);
+    speed_y = COLLECTING_SUN_SPEED_RATIO * SUN_SPEED / (sqrt(speed_ratio * speed_ratio + 1));
+    speed_x = speed_ratio * speed_y;
+
+}

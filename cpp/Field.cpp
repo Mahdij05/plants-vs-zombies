@@ -87,8 +87,15 @@ void Field::update()
             plant_tile->plant = NULL;
             plant_tile->is_occupied = false;
         }
-        // else
-        // sunflower->update();
+        else
+        {
+            if(sunflower->has_new_sun())
+            {
+                produced_suns.push_back(new Sun(0));
+                produced_suns[produced_suns.size()-1]->set_position(sunflower->get_position());
+                cout << "I HAVE NEW SUN" << endl;
+            }
+        }
     }
 
     for (Plant *wallnut : wallnuts)
@@ -184,7 +191,6 @@ void Field::zombie_specifier(int row)
     }
     else
     {
-        cout << "YETI HERE " << endl;
         zombies[row].push_back(new Zombie(row, settings.zombie_settings[GIANT].damage, settings.zombie_settings[GIANT].hp, settings.zombie_settings[GIANT].hit_rate, settings.zombie_settings[GIANT].speed, "Yeti.png"));
     }
 }
@@ -351,4 +357,22 @@ void Field ::set_settings(Settings &_settings)
     zombies_count = settings.zombies_starting_count;
     zombies_increase_rate = settings.zombies_increase_rate;
     zombies_update_time = wave_interval;
+}
+
+vector<Sun*> Field:: get_produced_suns()
+{
+    return produced_suns;
+}
+
+void Field:: delete_out_suns()
+{
+    for (int i = 0; i < produced_suns.size(); i++)
+    {
+        if (produced_suns[i]->is_out())
+        {
+            delete produced_suns[i];
+            produced_suns.erase(produced_suns.begin() + i);
+        }
+    }
+
 }
