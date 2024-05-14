@@ -7,7 +7,7 @@
 class Seed
 {
 public:
-    Seed(string image_name, Vector2f position, int _cost, int _cool_down);
+    Seed(string image_name, Vector2f position);
     void draw(RenderWindow &window);
     Sprite get_sprite();
     string get_name();
@@ -17,7 +17,7 @@ public:
     int get_cost();
     void cool(int time);
     bool is_cooled_down();
-    void cool_down_check(int time,RenderWindow &window);
+    void cool_down_check(int time, RenderWindow &window);
     void set_cool_down(int _cool_down);
     void set_cost(int _cost);
     void set_texts();
