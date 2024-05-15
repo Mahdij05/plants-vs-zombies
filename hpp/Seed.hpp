@@ -7,7 +7,7 @@
 class Seed
 {
 public:
-    Seed(string image_name, Vector2f position, int _cost, int _cool_down);
+    Seed(string image_name, Vector2f position);
     void draw(RenderWindow &window);
     Sprite get_sprite();
     string get_name();

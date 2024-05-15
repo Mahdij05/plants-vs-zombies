@@ -73,6 +73,7 @@ private:
     void update_suns();
     void draw_suns();
     void handle_suns_press(Vector2i mouse_position);
+    void delete_all();
 };
 
 #endif

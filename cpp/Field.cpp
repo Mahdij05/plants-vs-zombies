@@ -371,3 +371,17 @@ void Field::update_shots()
             }
         }
 }
+
+void Field::delete_all()
+{
+    for (AttackerPlant *attacker_plant : attacker_plants)
+        delete attacker_plant;
+
+    for (int i = 0; i < zombies.size(); i++)
+        for (int j = 0; j < zombies[i].size(); j++)
+            delete zombies[i][j];
+
+    for (auto &row : shots)
+        for (Shot *shot : row)
+            delete shot;
+}

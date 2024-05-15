@@ -1,10 +1,8 @@
 #include "../hpp/Seed.hpp"
 
-Seed::Seed(string _name, Vector2f position, int _cost, int _cool_down)
+Seed::Seed(string _name, Vector2f position)
 {
-    cost = _cost;
     name = _name;
-    cool_down = _cool_down;
     is_down = false;
     texture.loadFromFile(PICS_PATH + "seed/" + name + "_seed.png");
     sprite.setTexture(texture);
@@ -83,18 +81,18 @@ void Seed::set_cost(int _cost)
 }
 
 SeedSlots::SeedSlots()
-    : seeds{Seed("sunflower", SUNFLOWER_SEED_POS, settings.plant_settings[SUNFLOWER].price, settings.plant_settings[SUNFLOWER].cool_down),
-            Seed("peashooter", PEASHOOTER_SEED_POS, settings.plant_settings[PEASHOOTER].price, settings.plant_settings[PEASHOOTER].cool_down),
-            Seed("snowpea", SNOWPEA_SEED_POS, settings.plant_settings[SNOWPEA].price, settings.plant_settings[SNOWPEA].cool_down),
-            Seed("wallnut", WALLNUT_SEED_POS, settings.plant_settings[WALLNUT].price, settings.plant_settings[WALLNUT].cool_down),
-            Seed("melonpult", MELONPULT_SEED_POS, settings.plant_settings[MELONPULT].price, settings.plant_settings[MELONPULT].cool_down)},
+    : seeds{Seed("sunflower", SUNFLOWER_SEED_POS),
+            Seed("peashooter", PEASHOOTER_SEED_POS),
+            Seed("snowpea", SNOWPEA_SEED_POS),
+            Seed("wallnut", WALLNUT_SEED_POS),
+            Seed("melonpult", MELONPULT_SEED_POS)},
       seed_selected(false)
 {
     background_texture.loadFromFile(PICS_PATH + "seed/seed_slots.png");
     background_sprite.setTexture(background_texture);
     background_sprite.setPosition(SEED_SLOTS_POS);
     passed_time = 0;
-    sun_supply = 5000;
+    sun_supply = 100;
 }
 
 void SeedSlots::draw(RenderWindow &window)

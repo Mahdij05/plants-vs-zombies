@@ -25,6 +25,8 @@ void Game::run()
         handle_events();
     }
     in_game_music.stop();
+    field.delete_all();
+    delete_all();
     exit(0);
 }
 
@@ -273,4 +275,10 @@ void Game::load_sounds()
     main_menu_music.openFromFile(AUDIO_PATH + "mainmenu_music.ogg");
     main_menu_music.setLoop(true);
     in_game_music.setLoop(true);
+}
+
+void Game::delete_all()
+{
+    for (Sun *sun : suns)
+        delete sun;
 }
