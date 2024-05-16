@@ -1,7 +1,7 @@
 #include "../hpp/Zombie.hpp"
 #include "../hpp/Field.hpp"
 
-Zombie ::Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, string image_name)
+Zombie ::Zombie(int row, int _damage, int _health, int _hit_rate, float _speed, string image_name)
 {
     assert(row >= 0 && row <= 4);
     sprite.setPosition(WIDTH, TOP_LEFT_Y + row * TILE_HEIGHT - ZOMBIE_SHIFT);
@@ -12,7 +12,8 @@ Zombie ::Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, st
     texture.loadFromFile(PICS_PATH + image_name);
     sprite.setTexture(texture);
     is_dead = false;
-    passed_time = hit_rate;
+    is_mouth_empty = true;
+    passed_time = 0;
     frozen_time = NOT_FROZEN;
     eating_buffer.loadFromFile(AUDIO_PATH + "eating_sound.ogg");
     eating_sound.setBuffer(eating_buffer);
@@ -51,27 +52,27 @@ void Zombie::handle_intersection(vector<Tile> &same_row_tiles)
         if (sprite.getGlobalBounds().intersects(tile.plant->get_rect()))
         {
             is_reached_a_plant = true;
-            eat(tile.plant);
+            if ((passed_time % hit_rate == 0 && passed_time != 0) || is_mouth_empty == true)
+                eat(tile.plant);
             break;
-        }
-        else
-        {
-            is_mouth_empty = true;
         }
     }
     if (!is_reached_a_plant)
+    {
+        is_mouth_empty = true;
         move();
+    }
+    else
+        is_mouth_empty = false;
 }
 
 void Zombie::eat(Plant *the_plant)
 {
-    if ((passed_time % hit_rate == 0 && passed_time != 0) || is_mouth_empty == true)
-    {
-        the_plant->get_eaten(damage);
-        is_mouth_empty = false;
-        passed_time = 0;
-        eating_sound.play();
-    }
+    cout << "PASSED TIME: " << passed_time << "IS EMPTY MOUTH: " << is_mouth_empty << endl;
+    the_plant->get_eaten(damage);
+    is_mouth_empty = false;
+    passed_time = 0;
+    eating_sound.play();
 }
 
 void Zombie::tick()
