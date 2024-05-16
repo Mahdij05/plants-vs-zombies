@@ -9,7 +9,7 @@ struct Tile;
 class Zombie
 {
 public:
-    Zombie(int row, int _damage, int _health, int _hit_rate, int _speed, string image_path);
+    Zombie(int row, int _damage, int _health, int _hit_rate, float _speed, string image_path);
     void draw(RenderWindow &window);
     void move();
     void tick();
