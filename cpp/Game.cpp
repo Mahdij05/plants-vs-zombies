@@ -137,7 +137,6 @@ void Game::handle_mouse_press(Event the_event)
                 {
                     seed_slots.pay();
                     seed_slots.cool();
-                    cout << "In if" << endl;
                 }
             }
         }

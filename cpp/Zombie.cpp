@@ -29,12 +29,8 @@ void Zombie::move()
 void Zombie::get_hit(int shot_damage)
 {
     health -= shot_damage;
-    cout << "shot dmg: " << shot_damage << "\thealth: " << health << endl;
     if (health < 0)
-    {
-        cout << "dead";
         is_dead = true;
-    }
 }
 
 FloatRect Zombie::get_rect()
@@ -70,7 +66,6 @@ void Zombie::handle_intersection(vector<Tile> &same_row_tiles)
 
 void Zombie::eat(Plant *the_plant)
 {
-    cout << "PASSED TIME: " << passed_time << "IS EMPTY MOUTH: " << is_mouth_empty << endl;
     the_plant->get_eaten(damage);
     is_mouth_empty = false;
     passed_time = 0;
