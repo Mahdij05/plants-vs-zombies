@@ -1,17 +1,17 @@
 ZOMBIES:
 type damage hp hit-rate speed
-normal 5 50 5 1
-giant 8 150 6 1
+normal 5 50 5 0.5
+giant 8 150 6 0.3
 PLANTS:
 type damage hp cool-down hit-rate speed price
-sunflower 15 45 7 8 7 50
-peashooter 18 40 4 3 7 100
-snowpea 10 40 4 2 7 175
-wallnut 5 100 7 5 7 50
-melonpult 30 40 10 5 7 300
+sunflower 0 20 5 8 7 50
+peashooter 20 20 5 3 7 100
+snowpea 20 20 4 5 7 175
+wallnut 0 60 7 10 7 50
+melonpult 20 40 10 5 7 300
 ATTACKS:
 total-time wave-interval zombies-starting-count zombies-increase-rate
-100 10 1 1
+100 20 0 1
 SUN:
 vertical-speed interval
-1 10
+2 10

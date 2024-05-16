@@ -39,7 +39,6 @@ void Shot::handle_intersection(vector<Zombie *> &same_row_zombies)
         if (sprite.getGlobalBounds().intersects(same_row_zombies[i]->get_rect()))
         {
             hit(same_row_zombies[i]);
-            same_row_zombies[i]->get_hit(damage);
             if (same_row_zombies[i]->is_dead)
             {
                 delete same_row_zombies[i];

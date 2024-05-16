@@ -29,8 +29,10 @@ void Zombie::move()
 void Zombie::get_hit(int shot_damage)
 {
     health -= shot_damage;
+    cout << "shot dmg: " << shot_damage << "\thealth: " << health << endl;
     if (health < 0)
     {
+        cout << "dead";
         is_dead = true;
     }
 }
