@@ -5,6 +5,7 @@ Field::Field()
 {
     bg_texture.loadFromFile(PICS_PATH + "background.png");
     bg_sprite.setTexture(bg_texture);
+    new_plant_planted = false;
     tiles_init();
 }
 
@@ -74,8 +75,10 @@ void Field::plant(string seed_name, Vector2i mouse_position)
                     plant_snowpea(tile);
                 else if (seed_name == "wallnut")
                     plant_wallnut(tile);
+                return;
             }
         }
+    new_plant_planted = false;
 }
 
 vector<int> Field::generate_random_number(int num)
@@ -185,6 +188,7 @@ void Field::plant_sunflower(Tile &tile)
     new_sunflower->set_row(tile.row);
     tile.is_occupied = true;
     tile.plant = new_sunflower;
+    new_plant_planted = true;
 }
 
 void Field::plant_peashooter(Tile &tile)
@@ -195,6 +199,7 @@ void Field::plant_peashooter(Tile &tile)
     new_peashooter->set_row(tile.row);
     tile.is_occupied = true;
     tile.plant = dynamic_cast<Plant *>(new_peashooter);
+    new_plant_planted = true;
 }
 
 void Field::plant_snowpea(Tile &tile)
@@ -205,6 +210,7 @@ void Field::plant_snowpea(Tile &tile)
     new_snowpea->set_row(tile.row);
     tile.is_occupied = true;
     tile.plant = new_snowpea;
+    new_plant_planted = true;
 }
 
 void Field::plant_wallnut(Tile &tile)
@@ -216,6 +222,7 @@ void Field::plant_wallnut(Tile &tile)
     new_wallnut->set_row(tile.row);
     tile.is_occupied = true;
     tile.plant = new_wallnut;
+    new_plant_planted = true;
 }
 
 void Field::tick()
@@ -384,4 +391,9 @@ void Field::delete_all()
     for (auto &row : shots)
         for (Shot *shot : row)
             delete shot;
+}
+
+bool Field::is_new_plant_planted()
+{
+    return new_plant_planted;
 }

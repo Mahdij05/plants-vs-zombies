@@ -38,6 +38,7 @@ public:
     void delete_out_suns();
     void occupy();
     void delete_all();
+    bool is_new_plant_planted();
 
 private:
     void plant_sunflower(Tile &tile);
@@ -58,6 +59,7 @@ private:
     void handle_shots_intersections();
     bool all_zombies_dead;
     bool zombies_passed_the_yard;
+    bool new_plant_planted;
     bool is_zombie_towards(AttackerPlant *the_plant);
     Tile *plant_tile_finder(Plant *the_plant);
     vector<vector<Tile>> tiles;

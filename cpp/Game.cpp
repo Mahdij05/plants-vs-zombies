@@ -132,9 +132,13 @@ void Game::handle_mouse_press(Event the_event)
         {
             if (seed_slots.has_sun_supply() && !seed_slots.is_down())
             {
-                seed_slots.pay();
-                seed_slots.cool();
                 field.plant(seed_slots.get_selected_seed_name(), mouse_position);
+                if (field.is_new_plant_planted())
+                {
+                    seed_slots.pay();
+                    seed_slots.cool();
+                    cout << "In if" << endl;
+                }
             }
         }
         else if (seed_slots.contains(mouse_position))
